@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net 'sha256-l456M5D0rkWgtytGNWWIQaITftsBgfnZhGylWzyrN0M=' 'sha256-DcjZtUyN++ZQufOYtjiwSOhdJr++7SR1S9ZCQTx0IDk='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://hywqqnpqnajyqxktzbog.supabase.co; connect-src https://hywqqnpqnajyqxktzbog.supabase.co; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net 'sha256-l456M5D0rkWgtytGNWWIQaITftsBgfnZhGylWzyrN0M=' 'sha256-Y1itTI7xsbVmtdCJTIdy6PdOd1R/4vKVAcSMwA95TbU='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://hywqqnpqnajyqxktzbog.supabase.co; connect-src https://hywqqnpqnajyqxktzbog.supabase.co; base-uri 'none'; form-action 'none'">
 <script>if(top!==self){document.documentElement.style.display="none";try{top.location=self.location}catch(e){}}</script>
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow,noarchive">
@@ -72,6 +72,11 @@ input:focus,select:focus{outline:none;border-color:var(--g2)}
 </div>
 </div>
 <script>
+const norm=s=>String(s).toLowerCase().replace(/[\u064B-\u0652\u0640]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/ؤ/g,"و").replace(/ئ/g,"ي").replace(/[\u0660-\u0669]/g,d=>d.charCodeAt(0)-1632);
+const SYN={"معكرونه":"مكرونه","ماكرونه":"مكرونه","باستا":"مكرونه","شامبوا":"شامبو"};
+const tokVars=t=>{t=t.replace(/^ال(?=.{2})/,"");t=SYN[t]||t;const v=new Set([t]);if(t[0]=="ا"&&t.length>2)v.add(t.slice(1));else v.add("ا"+t);return [...v]};
+const hay=(a,b)=>norm(a+" "+b);
+const match=(h,q)=>{const ws=h.split(/\s+/).map(w=>w.replace(/^ال(?=.{2})/,""));const ts=norm(q).split(/\s+/).filter(Boolean);return ts.every(t=>tokVars(t).some(v=>ws.some(w=>w.startsWith(v))))};
 const SB="https://hywqqnpqnajyqxktzbog.supabase.co",KEY="sb_publishable_E7qOJC9qD6IDzKxYRcwtVA_too8_2nA";
 const EMAIL="laylal6894514+shop@gmail.com";
 const sb=supabase.createClient(SB,KEY,{auth:{persistSession:true,autoRefreshToken:true}});
@@ -101,7 +106,7 @@ async function loadRows(){
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 function drawList(){
  const q=$("q").value.trim();
- $("items").innerHTML=rows.filter(r=>r.name.includes(q)).map(r=>`<div class="card"><div class="p"><div class="th">${r.photo?`<img src="${esc(r.photo)}">`:""}${esc(r.name.trim()[0]||"")}</div><div class="pi"><b>${esc(r.name)}</b><span>${esc(r.category)} - قطاعي ${f(r.retail)} ج - جملة ${f(r.carton)} ج</span></div><button class="ed" data-id="${Number(r.id)}">تعديل</button></div></div>`).join("")||'<div class="card">مفيش أصناف</div>'}
+ $("items").innerHTML=rows.filter(r=>match(hay(r.name,r.category),q)).map(r=>`<div class="card"><div class="p"><div class="th">${r.photo?`<img src="${esc(r.photo)}">`:""}${esc(r.name.trim()[0]||"")}</div><div class="pi"><b>${esc(r.name)}</b><span>${esc(r.category)} - قطاعي ${f(r.retail)} ج - جملة ${f(r.carton)} ج</span></div><button class="ed" data-id="${Number(r.id)}">تعديل</button></div></div>`).join("")||'<div class="card">مفيش أصناف</div>'}
 $("q").oninput=drawList;
 function fill(r){
  cur=r;newPhoto=null;
