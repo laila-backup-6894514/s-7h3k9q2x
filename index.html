@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-l456M5D0rkWgtytGNWWIQaITftsBgfnZhGylWzyrN0M=' 'sha256-oVHEYZxcH7FDh/f9rpFPFk73JuOeyRu3r75Tnf+GShI='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://hywqqnpqnajyqxktzbog.supabase.co; connect-src https://hywqqnpqnajyqxktzbog.supabase.co; base-uri 'none'; form-action 'none'; manifest-src 'self'; worker-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-l456M5D0rkWgtytGNWWIQaITftsBgfnZhGylWzyrN0M=' 'sha256-ZFmDJzfH3KgpJ5LDPzCrqXCPrY5XEpQkqxzt+xMnvbc='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://hywqqnpqnajyqxktzbog.supabase.co; connect-src https://hywqqnpqnajyqxktzbog.supabase.co; base-uri 'none'; form-action 'none'; manifest-src 'self'; worker-src 'self'">
 <script>if(top!==self){document.documentElement.style.display="none";try{top.location=self.location}catch(e){}}</script>
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow,noarchive">
@@ -50,7 +50,7 @@ main{padding:4px 14px calc(104px + env(safe-area-inset-bottom))}
 .inf{flex:1;min-width:0}
 .inf h3{margin:0;font-size:15.5px;line-height:1.4;font-weight:700;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .inf small{display:block;color:var(--mut);font-size:12px;margin-top:3px}
-.badge{display:inline-block;background:#eaf5ef;color:#0c6a48;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:7px;margin-top:5px}
+.badge{display:inline-block;background:#eaf5ef;color:#0c6a48;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:7px;margin-inline-start:4px;vertical-align:1px;font-weight:700}
 .pr{display:flex;gap:8px;margin-top:9px}
 .p{flex:1;min-width:0;border-radius:12px;padding:7px 9px;background:#f1f7f3;border:1px solid #00000006}
 .p.w{background:linear-gradient(135deg,#fdf3da,#f8e6bb);border-color:#e8d49a}
@@ -132,7 +132,7 @@ function draw(){
   const cnt=kg?i[4]+" كجم":i[4]+" قطعة";
   const full=i[4]*i[5],save=full-i[6],pc=full>0?Math.round(save/full*100):0;
   const unit=i[4]>1&&i[6]>0?Math.round(i[6]/i[4]):0;
-  return `<div class="item"><div class="ico" style="--c:${colors[i[0]]}">${i[7]?`<img src="${esc(i[7])}" alt="${esc(i[2])}" loading="lazy" decoding="async">`:""}<span>${esc(i[2].trim()[0]||"")}</span></div><div class="inf"><h3>${esc(i[2])}</h3><span class="badge">${esc(i[0])}</span><small>${esc(i[3])} فيها ${cnt}</small>${i[10]?`<div class="nt">${esc(i[10])}</div>`:""}<div class="pr">`+
+  return `<div class="item"><div class="ico" style="--c:${colors[i[0]]}">${i[7]?`<img src="${esc(i[7])}" alt="${esc(i[2])}" loading="lazy" decoding="async">`:""}<span>${esc(i[2].trim()[0]||"")}</span></div><div class="inf"><h3>${esc(i[2])} <span class="badge">${esc(i[0])}</span></h3><small>${esc(i[3])} فيها ${cnt}</small>${i[10]?`<div class="nt">${esc(i[10])}</div>`:""}<div class="pr">`+
   (mode!="w"?`<div class="p"><span>قطاعي ${per}</span><b>${f(i[5])}</b> <u>ج</u></div>`:"")+
   (mode!="r"?`<div class="p w"><span>جملة (${esc(i[3])})</span><b>${f(i[6])}</b> <u>ج</u>${unit?`<span class="pp">القطعة = ${f(unit)} ج</span>`:""}</div>`:"")+
   `</div>${mode=="both"&&save>0?`<div class="sv">توفير ${f(save)} ج (${f(pc)}٪) لو خدت الكرتونة</div>`:""}</div></div>`}).join(""):'<div class="none"><b>⌕</b>مفيش صنف بالاسم ده<br>اسأل علينا واتساب</div>';
