@@ -1,0 +1,44 @@
+name: Weekly catalog backup
+
+# Free backup of the shop catalog. Once a week it reads the public products
+# list and saves it as JSON and CSV in the backups/ folder (only when it changed).
+# The data is the same public price list shown on the shop page.
+
+on:
+  schedule:
+    - cron: "41 3 * * 5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Export products
+        env:
+          SUPABASE_URL: https://hywqqnpqnajyqxktzbog.supabase.co
+          SUPABASE_KEY: sb_publishable_E7qOJC9qD6IDzKxYRcwtVA_too8_2nA
+        run: |
+          mkdir -p backups
+          curl -fsS "$SUPABASE_URL/rest/v1/products?select=*&order=id.asc" \
+            -H "apikey: $SUPABASE_KEY" -H "Authorization: Bearer $SUPABASE_KEY" \
+            -o backups/products-latest.json
+          curl -fsS "$SUPABASE_URL/rest/v1/products?select=*&order=id.asc" \
+            -H "apikey: $SUPABASE_KEY" -H "Authorization: Bearer $SUPABASE_KEY" \
+            -H "Accept: text/csv" -o backups/products-latest.csv
+          test "$(jq length backups/products-latest.json)" -ge 1
+
+      - name: Commit if changed
+        run: |
+          git config user.name "backup-bot"
+          git config user.email "backup@users.noreply.github.com"
+          git add backups
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          cp backups/products-latest.json "backups/products-$(date -u +%F).json"
+          git add backups
+          git commit -m "backup: catalog export $(date -u +%F)"
+          git push
