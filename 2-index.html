@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b3d2e">
+<title>السلطان | الأصناف والأسعار</title>
+<style>
+:root{--ink:#10231b;--g1:#0b3d2e;--g2:#12805c;--gold:#d9a441;--gold2:#f6e3b4;--bg:#f3f1ea;--card:#fff;--mut:#6a7a72}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;background:var(--bg);color:var(--ink)}
+.hero{position:relative;background:radial-gradient(120% 90% at 85% 0%,#1a9a72 0,transparent 55%),linear-gradient(160deg,var(--g1),#06261c);color:#fff;padding:26px 18px 54px;overflow:hidden}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;border:1px solid #ffffff1f}
+.hero:before{width:260px;height:260px;left:-90px;top:-80px}.hero:after{width:180px;height:180px;left:-30px;top:30px}
+.logo{display:flex;align-items:center;gap:12px;position:relative;z-index:1}
+.mark{width:54px;height:54px;border-radius:16px;background:linear-gradient(145deg,var(--gold),#b8821f);display:grid;place-items:center;font-size:30px;color:var(--g1);font-weight:900;box-shadow:0 6px 18px #0006}
+.logo h1{margin:0;font-size:30px;letter-spacing:.5px}.logo small{display:block;color:var(--gold2);font-size:13px;margin-top:2px}
+.tag{position:relative;z-index:1;margin:18px 0 0;font-size:22px;line-height:1.5;font-weight:700}
+.tag em{font-style:normal;color:var(--gold)}
+.cta{display:flex;gap:10px;margin-top:18px;position:relative;z-index:1}
+.cta a{flex:1;text-align:center;text-decoration:none;padding:13px 8px;border-radius:14px;font-weight:700;font-size:15px}
+.cta .wa{background:#25d366;color:#053b1a}.cta .tel{background:#ffffff1c;color:#fff;border:1px solid #ffffff44}
+.stats{display:flex;gap:10px;margin:-30px 14px 0;position:relative;z-index:2}
+.stats div{flex:1;background:var(--card);border-radius:16px;padding:12px 6px;text-align:center;box-shadow:0 8px 22px #0b3d2e22}
+.stats b{display:block;font-size:20px;color:var(--g2)}.stats span{font-size:12px;color:var(--mut)}
+.bar{position:sticky;top:0;z-index:9;background:linear-gradient(var(--bg) 85%,#f3f1ea00);padding:14px 14px 6px}
+.search{position:relative}
+.search input{width:100%;border:0;background:#fff;border-radius:14px;padding:14px 44px 14px 14px;font-size:16px;font-family:inherit;box-shadow:0 2px 10px #0b3d2e18;outline:2px solid transparent}
+.search input:focus{outline-color:var(--g2)}
+.search i{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-style:normal;font-size:18px;opacity:.6}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:10px 0 4px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;border:0;background:#fff;color:var(--g1);padding:9px 16px;border-radius:20px;font-size:14px;font-weight:600;font-family:inherit;box-shadow:0 1px 4px #0001}
+.tabs button.on{background:var(--g1);color:#fff}
+.mode{display:flex;background:#e4e1d6;border-radius:12px;padding:4px;margin:8px 0 2px}
+.mode button{flex:1;border:0;background:none;padding:9px;border-radius:9px;font-family:inherit;font-size:14px;font-weight:700;color:var(--mut)}
+.mode button.on{background:#fff;color:var(--g1);box-shadow:0 2px 6px #0002}
+main{padding:6px 14px 10px}
+.count{color:var(--mut);font-size:13px;margin:8px 4px}
+.item{display:flex;gap:12px;background:var(--card);border-radius:18px;padding:12px;margin:10px 0;box-shadow:0 2px 12px #0b3d2e12}
+.ico{position:relative;overflow:hidden;flex:none;width:58px;height:58px;border-radius:16px;display:grid;place-items:center;font-size:26px;font-weight:800;color:var(--g1);background:var(--c,#e8f3ee)}
+.inf{flex:1;min-width:0}.inf h3{margin:0;font-size:16px;line-height:1.35}
+.inf small{display:block;color:var(--mut);font-size:12.5px;margin-top:3px}
+.pr{display:flex;gap:8px;margin-top:9px}
+.p{flex:1;border-radius:12px;padding:7px 8px;background:#edf6f1}
+.p.w{background:linear-gradient(135deg,#fbf0d3,var(--gold2))}
+.p span{display:block;font-size:11.5px;color:#55675f}.p b{font-size:18px;color:var(--g1)}.p.w b{color:#7a4f00}.p u{text-decoration:none;font-size:12px;font-weight:600}
+.sv{font-size:11.5px;color:#a15c00;font-weight:700;margin-top:6px}
+.badge{display:inline-block;background:#e2f4ea;color:#0c7a50;font-size:11px;font-weight:700;padding:2px 8px;border-radius:8px;margin-inline-start:6px}
+.none{text-align:center;color:var(--mut);padding:40px 10px;font-size:16px}
+.why{margin:10px 14px;background:var(--g1);color:#fff;border-radius:20px;padding:18px}
+.why h2{margin:0 0 10px;font-size:18px;color:var(--gold)}
+.why div{display:flex;gap:10px;align-items:flex-start;margin:9px 0;font-size:14px;line-height:1.5}.why i{font-style:normal;font-size:18px;color:var(--gold);font-weight:800}
+footer{text-align:center;color:var(--mut);font-size:12px;padding:16px 14px 90px;line-height:1.8}
+.fab{position:fixed;bottom:16px;left:16px;right:16px;z-index:20;background:#25d366;color:#053b1a;text-decoration:none;text-align:center;font-weight:800;padding:14px;border-radius:16px;box-shadow:0 8px 24px #0005;font-size:16px}
+.ico img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}</style></head><body>
+<section class="hero">
+ <div class="logo"><div class="mark">س</div><div><h1>السلطان</h1><small>للمنظفات والبقالة</small></div></div>
+ <p class="tag">كل احتياجات بيتك ومحلك<br>بأحسن سعر <em>قطاعي وجملة</em></p>
+ <div class="cta"><a class="wa" href="https://wa.me/200000000000">اطلب على واتساب</a><a class="tel" href="tel:+200000000000">اتصل: 0100 000 0000</a></div>
+</section>
+<div class="stats"><div><b id="n1">0</b><span>صنف متاح</span></div><div><b>جملة</b><span>وقطاعي</span></div><div><b>أسعار</b><span>محدّثة</span></div></div>
+<div class="bar">
+ <div class="search"><i>⌕</i><input id="q" type="search" placeholder="ابحث عن صنف... مثال: سكر"></div>
+ <div class="tabs" id="tabs"></div>
+ <div class="mode" id="mode"><button data-m="both" class="on">الاتنين</button><button data-m="r">قطاعي</button><button data-m="w">جملة</button></div>
+</div>
+<main><div class="count" id="count"></div><div id="list"></div></main>
+<section class="why"><h2>ليه السلطان؟</h2>
+ <div><i>✓</i><span>سعر الجملة أرخص بوضوح لما تشتري كرتونة</span></div>
+ <div><i>✓</i><span>أصناف متنوعة من أحسن الماركات</span></div>
+ <div><i>✓</i><span>كلمنا واتساب واسأل عن أي صنف وإحنا نرد عليك</span></div></section>
+<footer>الأسعار بالجنيه المصري وممكن تتغير بدون إشعار.<br>آخر تحديث: <span id="upd"></span><br>© السلطان</footer>
+<a class="fab" href="https://wa.me/200000000000">اسأل أو اطلب على واتساب</a>
+<script>
+// SAMPLE DATA: later this array is read from the shop's Google Sheet
+const items=[
+// [category, (unused), name, unit label, pieces per carton/sack, retail price per piece/kg, wholesale price of whole carton/sack, optional photo file in photos/]
+["منظفات","","مسحوق غسيل 3 كجم","كرتونة",4,185,660],
+["منظفات","","سائل أطباق 750 مل","كرتونة",12,42,432],
+["منظفات","","كلور 1 لتر","كرتونة",12,25,252],
+["منظفات","","صابون غسيل 125 جم","كرتونة",72,9,540],
+["منظفات","","شامبو 400 مل","كرتونة",12,68,720],
+["بقالة","","أرز مصري","شيكارة",25,34,750],
+["بقالة","","سكر","كرتونة",10,38,350],
+["بقالة","","زيت عباد الشمس 1 لتر","كرتونة",12,78,864],
+["بقالة","","مكرونة 400 جم","كرتونة",20,14,240],
+["بقالة","","شاي 40 كيس","كرتونة",24,32,684],
+["ورقيات","","مناديل 100 منديل","كرتونة",48,15,600],
+["ورقيات","","ورق تواليت 4 رولات","كرتونة",12,52,552]
+];
+const colors={"منظفات":"#e3f1fb","بقالة":"#fdf0d9","ورقيات":"#efe8fb"};
+const cats=["الكل",...new Set(items.map(i=>i[0]))];let cat="الكل",mode="both";
+const f=n=>Number(n).toLocaleString("ar-EG");
+function draw(){
+ const q=document.getElementById("q").value.trim();
+ const r=items.filter(i=>(cat=="الكل"||i[0]==cat)&&i[2].includes(q));
+ document.getElementById("count").textContent=r.length+" صنف";
+ document.getElementById("list").innerHTML=r.length?r.map(i=>{
+  const kg=i[2]=="أرز مصري"||i[2]=="سكر";
+  const per=kg?"للكيلو":"للقطعة";
+  const cnt=kg?i[4]+" كجم":i[4]+" قطعة";
+  const full=i[4]*i[5],save=full-i[6],pc=Math.round(save/full*100);
+  return `<div class="item"><div class="ico" style="--c:${colors[i[0]]}">${i[7]?`<img src="${i[7]}" alt="" loading="lazy" onerror="this.remove()">`:""}<span>${i[2].trim()[0]}</span></div><div class="inf"><h3>${i[2]}<span class="badge">${i[0]}</span></h3><small>${i[3]} فيها ${cnt}</small><div class="pr">`+
+  (mode!="w"?`<div class="p"><span>قطاعي ${per}</span><b>${f(i[5])}</b> <u>ج</u></div>`:"")+
+  (mode!="r"?`<div class="p w"><span>جملة: ${i[3]} كاملة</span><b>${f(i[6])}</b> <u>ج</u></div>`:"")+
+  `</div>${mode=="both"?`<div class="sv">لو اشتريت ${i[3]} كاملة توفّر ${f(save)} ج (${f(pc)}٪) عن شراء ${cnt} قطاعي</div>`:""}</div></div>`}).join(""):'<div class="none">مفيش صنف بالاسم ده<br>اسأل علينا واتساب</div>';
+ document.getElementById("tabs").innerHTML=cats.map(c=>`<button class="${c==cat?"on":""}" onclick="cat='${c}';draw()">${c}</button>`).join("");
+}
+document.querySelectorAll("#mode button").forEach(b=>b.onclick=()=>{mode=b.dataset.m;document.querySelectorAll("#mode button").forEach(x=>x.classList.toggle("on",x==b));draw()});
+document.getElementById("q").oninput=draw;
+document.getElementById("n1").textContent=f(items.length);
+document.getElementById("upd").textContent=new Date().toLocaleDateString("ar-EG");
+draw();
+</script></body></html>
