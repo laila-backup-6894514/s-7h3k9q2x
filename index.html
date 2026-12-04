@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-l456M5D0rkWgtytGNWWIQaITftsBgfnZhGylWzyrN0M=' 'sha256-Z8oya/NxYaIG5KKlL2vTTk4KzaVNia4X/y/qcygU2Zc='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://hywqqnpqnajyqxktzbog.supabase.co; connect-src https://hywqqnpqnajyqxktzbog.supabase.co; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-l456M5D0rkWgtytGNWWIQaITftsBgfnZhGylWzyrN0M=' 'sha256-R/qdmauUYG0qqFpU5hCgcRXqvuoqVL+6YzYrT3VVWEc='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://hywqqnpqnajyqxktzbog.supabase.co; connect-src https://hywqqnpqnajyqxktzbog.supabase.co; base-uri 'none'; form-action 'none'">
 <script>if(top!==self){document.documentElement.style.display="none";try{top.location=self.location}catch(e){}}</script>
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow,noarchive">
@@ -76,7 +76,7 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:16px 14px 90px;
 <a class="fab" rel="noopener noreferrer" href="https://wa.me/201031926104">اسأل أو اطلب على واتساب</a>
 <script>
 const norm=s=>String(s).toLowerCase().replace(/[\u064B-\u0652\u0640]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/ؤ/g,"و").replace(/ئ/g,"ي").replace(/[\u0660-\u0669]/g,d=>d.charCodeAt(0)-1632);
-const SYN={"معكرونه":"مكرونه","ماكرونه":"مكرونه","باستا":"مكرونه","شامبوا":"شامبو"};
+const SYN={"\u0645\u062d\u0627\u0631\u0645":"مناديل","معكرونه":"مكرونه","ماكرونه":"مكرونه","باستا":"مكرونه","شامبوا":"شامبو"};
 const tokVars=t=>{t=t.replace(/^ال(?=.{2})/,"");t=SYN[t]||t;const v=new Set([t]);if(t[0]=="ا"&&t.length>2)v.add(t.slice(1));else v.add("ا"+t);return [...v]};
 const hay=(a,b)=>norm(a+" "+b);
 const match=(h,q)=>{const ws=h.split(/\s+/).map(w=>w.replace(/^ال(?=.{2})/,""));const ts=norm(q).split(/\s+/).filter(Boolean);return ts.every(t=>tokVars(t).some(v=>ws.some(w=>w.startsWith(v))))};
