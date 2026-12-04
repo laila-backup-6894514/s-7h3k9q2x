@@ -2,13 +2,13 @@ name: Keep Supabase project awake
 
 # Free Supabase projects pause after about 7 days without activity, and GitHub
 # turns scheduled workflows off after 60 days without repository activity.
-# This workflow handles both: a daily read of the public products endpoint,
-# and (only when the repo has been quiet for 45+ days) one small commit so the
-# schedule itself never gets switched off.
+# This workflow handles both: a read of the public products endpoint every 6
+# hours, and (only when the repo has been quiet for 45+ days) one small commit
+# so the schedule itself never gets switched off.
 
 on:
   schedule:
-    - cron: "17 3 * * *"
+    - cron: "17 */6 * * *"
   workflow_dispatch:
 
 permissions:
