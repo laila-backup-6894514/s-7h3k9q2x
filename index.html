@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-l456M5D0rkWgtytGNWWIQaITftsBgfnZhGylWzyrN0M=' 'sha256-RyFjjQAdfDCY2BJLjjeEebQhroANeRD+K2TH6di518Y='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://hywqqnpqnajyqxktzbog.supabase.co; connect-src https://hywqqnpqnajyqxktzbog.supabase.co; base-uri 'none'; form-action 'none'; manifest-src 'self'; worker-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-l456M5D0rkWgtytGNWWIQaITftsBgfnZhGylWzyrN0M=' 'sha256-DY7B0EfQZkdvZnuB9mqc482EL1Q+OH9geMVONTE+NvM='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://hywqqnpqnajyqxktzbog.supabase.co; connect-src https://hywqqnpqnajyqxktzbog.supabase.co; base-uri 'none'; form-action 'none'; manifest-src 'self'; worker-src 'self'">
 <script>if(top!==self){document.documentElement.style.display="none";try{top.location=self.location}catch(e){}}</script>
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow,noarchive">
@@ -285,7 +285,7 @@ function openCart(){
  sheet.classList.add("on")}
 function showDone(j,body){
  sheet.innerHTML="";const box=el("div");sheet.appendChild(box);const d=el("div","done");box.appendChild(d);
- d.appendChild(el("h4",null,"تم استلام طلبك ✓"));d.appendChild(el("div",null,"رقم الطلب"));d.appendChild(el("div","no",f(j.order_no)));
+ d.appendChild(el("h4",null,"تم استلام طلبك ✓"));d.appendChild(el("div",null,"رقم الطلب"));d.appendChild(el("div","no",Number(j.order_no).toLocaleString("ar-EG",{useGrouping:false})));
  d.appendChild(el("p",null,"المنتجات: "+money(j.subtotal)));
  d.appendChild(el("p",null,j.fee_mode=="area"?"التوصيل: "+money(j.delivery_fee)+" | الإجمالي: "+money(j.total):"مصاريف التوصيل هتتحدد بالتليفون، والإجمالي: "+money(j.total)+" + التوصيل"));
  d.appendChild(el("p",null,"هنتصل بيك على "+body.phone+" لتأكيد الطلب. احتفظ برقم الطلب."));
