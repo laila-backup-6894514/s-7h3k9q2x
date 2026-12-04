@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-l456M5D0rkWgtytGNWWIQaITftsBgfnZhGylWzyrN0M=' 'sha256-DY7B0EfQZkdvZnuB9mqc482EL1Q+OH9geMVONTE+NvM='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://hywqqnpqnajyqxktzbog.supabase.co; connect-src https://hywqqnpqnajyqxktzbog.supabase.co; base-uri 'none'; form-action 'none'; manifest-src 'self'; worker-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-l456M5D0rkWgtytGNWWIQaITftsBgfnZhGylWzyrN0M=' 'sha256-pSW7BKhwYw14clZRJvNCVLhZr6ZncpunjTihME0TQSI='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://hywqqnpqnajyqxktzbog.supabase.co; connect-src https://hywqqnpqnajyqxktzbog.supabase.co; base-uri 'none'; form-action 'none'; manifest-src 'self'; worker-src 'self'">
 <script>if(top!==self){document.documentElement.style.display="none";try{top.location=self.location}catch(e){}}</script>
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow,noarchive">
@@ -231,7 +231,8 @@ const bar=document.createElement("button");bar.className="cartbar";bar.type="but
 const sheet=document.createElement("div");sheet.className="sheet";document.body.appendChild(sheet);
 function cartTotals(){let sub=0,n=0;for(const [k,q] of cart){const [id,t]=k.split("|");const it=itemById(id);if(!it)continue;sub+=q*priceOf(it,t);n++}return{sub,n}}
 function drawBar(){const {sub,n}=cartTotals();bar.classList.toggle("on",n>0);bar.innerHTML="";const a=document.createElement("b");a.textContent="السلة ("+f(n)+" صنف)";const c=document.createElement("span");c.textContent=money(sub);bar.appendChild(a);bar.appendChild(c)}
-function feeText(area){if(DEL.mode!="area")return null;const a=DEL.areas;return Object.prototype.hasOwnProperty.call(a,area)?Number(a[area]):DEL.default_fee}
+function hasW(){for(const k of cart.keys())if(k.endsWith("|w"))return true;return false}
+function feeText(area){if(hasW())return 0;if(DEL.mode!="area")return null;const a=DEL.areas;return Object.prototype.hasOwnProperty.call(a,area)?Number(a[area]):DEL.default_fee}
 function add(id,t){const it=itemById(id);if(!it||!(priceOf(it,t)>0))return;const k=id+"|"+t;cart.set(k,Math.min(999,(cart.get(k)||0)+stepOf(it,t)));drawBar();flash(id,t)}
 function flash(id,t){const b=document.querySelector('button[data-add="'+id+"|"+t+'"]');if(b){b.classList.add("in");setTimeout(()=>b.classList.remove("in"),500)}}
 listEl.addEventListener("click",e=>{const b=e.target.closest("button[data-add]");if(b){const [id,t]=b.dataset.add.split("|");add(id,t)}});
@@ -264,10 +265,10 @@ function openCart(){
  lab("ملاحظات (اختياري)");const nt=el("input");nt.maxLength=300;box.appendChild(nt);
  const hp=el("div","hpw");const hpi=el("input");hpi.tabIndex=-1;hpi.autocomplete="off";hp.appendChild(hpi);box.appendChild(hp);
  const err=el("div","err");box.appendChild(err);
- box.appendChild(el("div","note",DEL.mode=="area"?"الدفع عند الاستلام. الأسعار قابلة للتغيير والتأكيد النهائي بعد وصول الطلب.":"الدفع عند الاستلام. مصاريف التوصيل هنكلمك ونحددها بالتليفون بعد وصول الطلب."));
+ box.appendChild(el("div","note",DEL.mode=="area"?"الدفع عند الاستلام. التوصيل مجاني لو طلبك فيه صنف جملة.":"الدفع عند الاستلام. مصاريف التوصيل هنكلمك ونحددها بالتليفون بعد وصول الطلب."));
  const go=el("button","go","تأكيد الطلب");go.type="button";box.appendChild(go);
  const bk=el("button","back","رجوع للأصناف");bk.type="button";bk.onclick=close;box.appendChild(bk);
- const upd=()=>{const {sub}=cartTotals();dq("s_sub").textContent=money(sub);const a=area.tagName=="SELECT"?area.value:area.value.trim();const fe=feeText(a);dq("s_fee").textContent=fe==null?"بالتليفون":money(fe);dq("s_tot").textContent=fe==null?money(sub)+" + التوصيل":money(sub+fe)};
+ const upd=()=>{const {sub}=cartTotals();dq("s_sub").textContent=money(sub);const a=area.tagName=="SELECT"?area.value:area.value.trim();const fe=feeText(a);dq("s_fee").textContent=fe==null?"بالتليفون":fe==0?"مجاني":money(fe);dq("s_tot").textContent=fe==null?money(sub)+" + التوصيل":money(sub+fe)};
  area.oninput=upd;area.onchange=upd;upd();
  go.onclick=async()=>{
   err.classList.remove("on");
@@ -287,7 +288,7 @@ function showDone(j,body){
  sheet.innerHTML="";const box=el("div");sheet.appendChild(box);const d=el("div","done");box.appendChild(d);
  d.appendChild(el("h4",null,"تم استلام طلبك ✓"));d.appendChild(el("div",null,"رقم الطلب"));d.appendChild(el("div","no",Number(j.order_no).toLocaleString("ar-EG",{useGrouping:false})));
  d.appendChild(el("p",null,"المنتجات: "+money(j.subtotal)));
- d.appendChild(el("p",null,j.fee_mode=="area"?"التوصيل: "+money(j.delivery_fee)+" | الإجمالي: "+money(j.total):"مصاريف التوصيل هتتحدد بالتليفون، والإجمالي: "+money(j.total)+" + التوصيل"));
+ d.appendChild(el("p",null,j.fee_mode=="area"?"التوصيل: "+(Number(j.delivery_fee)==0?"مجاني":money(j.delivery_fee))+" | الإجمالي: "+money(j.total):"مصاريف التوصيل هتتحدد بالتليفون، والإجمالي: "+money(j.total)+" + التوصيل"));
  d.appendChild(el("p",null,"هنتصل بيك على "+body.phone+" لتأكيد الطلب. احتفظ برقم الطلب."));
  const b=el("button","back","رجوع للأصناف");b.onclick=close;d.appendChild(b);sheet.classList.add("on")}
 
