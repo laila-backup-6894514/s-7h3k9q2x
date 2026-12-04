@@ -1,0 +1,52 @@
+name: Keep Supabase project awake
+
+# Free Supabase projects pause after about 7 days without activity, and GitHub
+# turns scheduled workflows off after 60 days without repository activity.
+# This workflow handles both: a daily read of the public products endpoint,
+# and (only when the repo has been quiet for 45+ days) one small commit so the
+# schedule itself never gets switched off.
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  keepalive:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Read the public products endpoint
+        env:
+          SUPABASE_URL: https://hywqqnpqnajyqxktzbog.supabase.co
+          # Public publishable key: the same one the shop page ships in index.html.
+          SUPABASE_KEY: sb_publishable_E7qOJC9qD6IDzKxYRcwtVA_too8_2nA
+        run: |
+          code=$(curl -sS -o /dev/null -w '%{http_code}' \
+            "$SUPABASE_URL/rest/v1/products?select=id&limit=1" \
+            -H "apikey: $SUPABASE_KEY" \
+            -H "Authorization: Bearer $SUPABASE_KEY")
+          echo "products endpoint answered HTTP $code"
+          test "$code" = "200"
+
+      - name: Touch the repo if it has been quiet for 45 days
+        run: |
+          last=$(git log -1 --format=%ct)
+          now=$(date +%s)
+          days=$(( (now - last) / 86400 ))
+          echo "last commit was $days day(s) ago"
+          if [ "$days" -lt 45 ]; then
+            exit 0
+          fi
+          date -u +"%Y-%m-%dT%H:%M:%SZ keep-alive" > .keepalive
+          git config user.name "keep-alive-bot"
+          git config user.email "keep-alive@users.noreply.github.com"
+          git add .keepalive
+          git commit -m "keep-alive: refresh repository activity"
+          git push
