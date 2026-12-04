@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-l456M5D0rkWgtytGNWWIQaITftsBgfnZhGylWzyrN0M=' 'sha256-R/qdmauUYG0qqFpU5hCgcRXqvuoqVL+6YzYrT3VVWEc='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://hywqqnpqnajyqxktzbog.supabase.co; connect-src https://hywqqnpqnajyqxktzbog.supabase.co; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-l456M5D0rkWgtytGNWWIQaITftsBgfnZhGylWzyrN0M=' 'sha256-Fx4g/b4ImGxH6VLRLMJOi4Yf9n7JzHKzCuttTYL+J8o='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://hywqqnpqnajyqxktzbog.supabase.co; connect-src https://hywqqnpqnajyqxktzbog.supabase.co; base-uri 'none'; form-action 'none'; manifest-src 'self'; worker-src 'self'">
 <script>if(top!==self){document.documentElement.style.display="none";try{top.location=self.location}catch(e){}}</script>
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow,noarchive">
-<meta name="theme-color" content="#0b3d2e">
+<meta name="theme-color" content="#0b3d2e"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="السلطان">
 <title>السلطان | الأصناف والأسعار</title>
 <style>
 :root{--ink:#10231b;--g1:#0b3d2e;--g2:#12805c;--gold:#d9a441;--gold2:#f6e3b4;--bg:#f3f1ea;--card:#fff;--mut:#6a7a72}
@@ -55,13 +55,21 @@ main{padding:6px 14px 10px}
 .why div{display:flex;gap:10px;align-items:flex-start;margin:9px 0;font-size:14px;line-height:1.5}.why i{font-style:normal;font-size:18px;color:var(--gold);font-weight:800}
 footer{text-align:center;color:var(--mut);font-size:12px;padding:16px 14px 90px;line-height:1.8}
 .fab{position:fixed;bottom:16px;left:16px;right:16px;z-index:20;background:#25d366;color:#053b1a;text-decoration:none;text-align:center;font-weight:800;padding:14px;border-radius:16px;box-shadow:0 8px 24px #0005;font-size:16px}
-.ico img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}.pick{position:fixed;inset:0;background:#0008;display:none;align-items:flex-end;justify-content:center;z-index:99}.pick.on{display:flex}.pick div{background:#fff;width:100%;max-width:520px;border-radius:20px 20px 0 0;padding:18px 16px 24px}.pick h4{margin:0 0 12px;font-size:17px;color:var(--g1)}.pick a{display:block;text-align:center;text-decoration:none;font-weight:800;font-size:18px;padding:14px;margin:8px 0;border-radius:14px;background:var(--g2);color:#fff;direction:ltr}.pick a.t{background:var(--gold2);color:var(--g1)}.pick button{width:100%;border:0;background:#eee;border-radius:14px;padding:12px;font-family:inherit;font-size:16px;margin-top:6px}.nt{margin:6px 0 2px;background:#fff6dc;border:1px solid #f0d58a;color:#7a5a05;border-radius:10px;padding:4px 10px;font-size:13px;font-weight:700;display:inline-block}</style></head><body>
+.ico img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}.pick{position:fixed;inset:0;background:#0008;display:none;align-items:flex-end;justify-content:center;z-index:99}.pick.on{display:flex}.pick div{background:#fff;width:100%;max-width:520px;border-radius:20px 20px 0 0;padding:18px 16px 24px}.pick h4{margin:0 0 12px;font-size:17px;color:var(--g1)}.pick a{display:block;text-align:center;text-decoration:none;font-weight:800;font-size:18px;padding:14px;margin:8px 0;border-radius:14px;background:var(--g2);color:#fff;direction:ltr}.pick a.t{background:var(--gold2);color:var(--g1)}.pick button{width:100%;border:0;background:#eee;border-radius:14px;padding:12px;font-family:inherit;font-size:16px;margin-top:6px}.nt{margin:6px 0 2px;background:#fff6dc;border:1px solid #f0d58a;color:#7a5a05;border-radius:10px;padding:4px 10px;font-size:13px;font-weight:700;display:inline-block}
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+.item{animation:up .35s ease both}.item:nth-child(2){animation-delay:.04s}.item:nth-child(3){animation-delay:.08s}.item:nth-child(4){animation-delay:.12s}.item:nth-child(n+5){animation-delay:.15s}
+.stats div{animation:pop .4s ease both}.stats div:nth-child(2){animation-delay:.07s}.stats div:nth-child(3){animation-delay:.14s}
+.logo,.tag,.cta{animation:up .5s ease both}.tag{animation-delay:.08s}.cta{animation-delay:.16s}
+.cta a,.fab,.tabs button,.mode button{transition:transform .15s ease,box-shadow .15s ease}.cta a:active,.fab:active,.tabs button:active,.mode button:active{transform:scale(.96)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
 <section class="hero">
  <div class="logo"><div class="mark">س</div><div><h1>السلطان</h1><small>للمنظفات والبقالة</small></div></div>
- <p class="tag">كل احتياجات بيتك ومحلك<br>بأحسن سعر <em>قطاعي وجملة</em></p>
+ <p class="tag">كل احتياجات بيتك ومحلك<br><em>قطاعي وجملة</em></p>
  <div class="cta"><a class="wa" rel="noopener noreferrer" href="https://wa.me/201031926104">اطلب على واتساب</a><a class="tel" href="tel:+201031926104">اتصل: 0103 192 6104</a></div>
 </section>
-<div class="stats"><div><b id="n1">0</b><span>صنف متاح</span></div><div><b>جملة</b><span>وقطاعي</span></div><div><b>أسعار</b><span>محدّثة</span></div></div>
+<div class="stats"><div><b id="n1">0</b><span>صنف متاح</span></div><div><b>جملة</b><span>وقطاعي</span></div><div><b>بالجنيه</b><span>المصري</span></div></div>
 <div class="bar">
  <div class="search"><i>⌕</i><input id="q" type="search" placeholder="ابحث عن صنف... مثال: سكر"></div>
  <div class="tabs" id="tabs"></div>
@@ -69,8 +77,8 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:16px 14px 90px;
 </div>
 <main><div class="count" id="count"></div><div id="list"></div></main>
 <section class="why"><h2>ليه السلطان؟</h2>
- <div><i>✓</i><span>سعر الجملة أرخص بوضوح لما تشتري كرتونة</span></div>
- <div><i>✓</i><span>أصناف متنوعة من أحسن الماركات</span></div>
+ <div><i>✓</i><span>سعر الكرتونة أوفر من سعر القطعة، والتوفير مكتوب على كل صنف</span></div>
+ <div><i>✓</i><span>أصناف متنوعة من ماركات معروفة في السوق</span></div>
  <div><i>✓</i><span>كلمنا واتساب واسأل عن أي صنف وإحنا نرد عليك</span></div></section>
 <footer>الأسعار بالجنيه المصري وممكن تتغير بدون إشعار.<br>آخر تحديث: <span id="upd"></span><br>© السلطان</footer>
 <a class="fab" rel="noopener noreferrer" href="https://wa.me/201031926104">اسأل أو اطلب على واتساب</a>
@@ -141,4 +149,5 @@ const fmt=n=>"0"+n.slice(2,5)+" "+n.slice(5,8)+" "+n.slice(8);
   document.querySelectorAll("a.tel").forEach(a=>{a.textContent="اتصل بنا";a.addEventListener("click",e=>{e.preventDefault();open("tel")})});
  }
 })();
+if("serviceWorker"in navigator)addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})});
 </script></body></html>
