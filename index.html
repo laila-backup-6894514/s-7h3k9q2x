@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-l456M5D0rkWgtytGNWWIQaITftsBgfnZhGylWzyrN0M=' 'sha256-FbRwBM2d0FPCXC8qKF4+849jxopIuzMwuks4wl0Lr3w='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://hywqqnpqnajyqxktzbog.supabase.co; connect-src https://hywqqnpqnajyqxktzbog.supabase.co; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-l456M5D0rkWgtytGNWWIQaITftsBgfnZhGylWzyrN0M=' 'sha256-Z8oya/NxYaIG5KKlL2vTTk4KzaVNia4X/y/qcygU2Zc='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://hywqqnpqnajyqxktzbog.supabase.co; connect-src https://hywqqnpqnajyqxktzbog.supabase.co; base-uri 'none'; form-action 'none'">
 <script>if(top!==self){document.documentElement.style.display="none";try{top.location=self.location}catch(e){}}</script>
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow,noarchive">
@@ -55,7 +55,7 @@ main{padding:6px 14px 10px}
 .why div{display:flex;gap:10px;align-items:flex-start;margin:9px 0;font-size:14px;line-height:1.5}.why i{font-style:normal;font-size:18px;color:var(--gold);font-weight:800}
 footer{text-align:center;color:var(--mut);font-size:12px;padding:16px 14px 90px;line-height:1.8}
 .fab{position:fixed;bottom:16px;left:16px;right:16px;z-index:20;background:#25d366;color:#053b1a;text-decoration:none;text-align:center;font-weight:800;padding:14px;border-radius:16px;box-shadow:0 8px 24px #0005;font-size:16px}
-.ico img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}.pick{position:fixed;inset:0;background:#0008;display:none;align-items:flex-end;justify-content:center;z-index:99}.pick.on{display:flex}.pick div{background:#fff;width:100%;max-width:520px;border-radius:20px 20px 0 0;padding:18px 16px 24px}.pick h4{margin:0 0 12px;font-size:17px;color:var(--g1)}.pick a{display:block;text-align:center;text-decoration:none;font-weight:800;font-size:18px;padding:14px;margin:8px 0;border-radius:14px;background:var(--g2);color:#fff;direction:ltr}.pick a.t{background:var(--gold2);color:var(--g1)}.pick button{width:100%;border:0;background:#eee;border-radius:14px;padding:12px;font-family:inherit;font-size:16px;margin-top:6px}</style></head><body>
+.ico img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}.pick{position:fixed;inset:0;background:#0008;display:none;align-items:flex-end;justify-content:center;z-index:99}.pick.on{display:flex}.pick div{background:#fff;width:100%;max-width:520px;border-radius:20px 20px 0 0;padding:18px 16px 24px}.pick h4{margin:0 0 12px;font-size:17px;color:var(--g1)}.pick a{display:block;text-align:center;text-decoration:none;font-weight:800;font-size:18px;padding:14px;margin:8px 0;border-radius:14px;background:var(--g2);color:#fff;direction:ltr}.pick a.t{background:var(--gold2);color:var(--g1)}.pick button{width:100%;border:0;background:#eee;border-radius:14px;padding:12px;font-family:inherit;font-size:16px;margin-top:6px}.nt{margin:6px 0 2px;background:#fff6dc;border:1px solid #f0d58a;color:#7a5a05;border-radius:10px;padding:4px 10px;font-size:13px;font-weight:700;display:inline-block}</style></head><body>
 <section class="hero">
  <div class="logo"><div class="mark">س</div><div><h1>السلطان</h1><small>للمنظفات والبقالة</small></div></div>
  <p class="tag">كل احتياجات بيتك ومحلك<br>بأحسن سعر <em>قطاعي وجملة</em></p>
@@ -99,7 +99,7 @@ function draw(){
   const per=kg?"للكيلو":"للقطعة";
   const cnt=kg?i[4]+" كجم":i[4]+" قطعة";
   const full=i[4]*i[5],save=full-i[6],pc=Math.round(save/full*100);
-  return `<div class="item"><div class="ico" style="--c:${colors[i[0]]}">${i[7]?`<img src="${esc(i[7])}" alt="" loading="lazy">`:""}<span>${esc(i[2].trim()[0]||"")}</span></div><div class="inf"><h3>${esc(i[2])}<span class="badge">${esc(i[0])}</span></h3><small>${esc(i[3])} فيها ${cnt}</small><div class="pr">`+
+  return `<div class="item"><div class="ico" style="--c:${colors[i[0]]}">${i[7]?`<img src="${esc(i[7])}" alt="" loading="lazy">`:""}<span>${esc(i[2].trim()[0]||"")}</span></div><div class="inf"><h3>${esc(i[2])}<span class="badge">${esc(i[0])}</span></h3><small>${esc(i[3])} فيها ${cnt}</small>${i[10]?`<div class="nt">${esc(i[10])}</div>`:""}<div class="pr">`+
   (mode!="w"?`<div class="p"><span>قطاعي ${per}</span><b>${f(i[5])}</b> <u>ج</u></div>`:"")+
   (mode!="r"?`<div class="p w"><span>جملة: ${esc(i[3])} كاملة</span><b>${f(i[6])}</b> <u>ج</u></div>`:"")+
   `</div>${mode=="both"?`<div class="sv">لو اشتريت ${esc(i[3])} كاملة توفّر ${f(save)} ج (${f(pc)}٪) عن شراء ${cnt} قطاعي</div>`:""}</div></div>`}).join(""):'<div class="none">مفيش صنف بالاسم ده<br>اسأل علينا واتساب</div>';
@@ -115,7 +115,7 @@ async function load(){
   const r=await fetch(SB+"/rest/v1/products?select=*&order=sort.asc,id.asc",{headers:{apikey:KEY,Authorization:"Bearer "+KEY}});
   if(!r.ok)throw 0;
   const d=await r.json();
-  items=d.map(p=>[String(p.category),"",String(p.name),String(p.unit),Number(p.pieces)||1,Number(p.retail)||0,Number(p.carton)||0,okPhoto(p.photo||"")?p.photo:"",!!p.by_weight,hay(p.name,p.category)]);
+  items=d.map(p=>[String(p.category),"",String(p.name),String(p.unit),Number(p.pieces)||1,Number(p.retail)||0,Number(p.carton)||0,okPhoto(p.photo||"")?p.photo:"",!!p.by_weight,hay(p.name+" "+(p.note||""),p.category),String(p.note||"").slice(0,120)]);
   cats=["الكل",...new Set(items.map(i=>i[0]))];
   document.getElementById("n1").textContent=f(items.length);
   draw();
