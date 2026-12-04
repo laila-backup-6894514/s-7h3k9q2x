@@ -1,86 +1,110 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-l456M5D0rkWgtytGNWWIQaITftsBgfnZhGylWzyrN0M=' 'sha256-Fx4g/b4ImGxH6VLRLMJOi4Yf9n7JzHKzCuttTYL+J8o='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://hywqqnpqnajyqxktzbog.supabase.co; connect-src https://hywqqnpqnajyqxktzbog.supabase.co; base-uri 'none'; form-action 'none'; manifest-src 'self'; worker-src 'self'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-l456M5D0rkWgtytGNWWIQaITftsBgfnZhGylWzyrN0M=' 'sha256-lQAhgp1aUIP2Ws6CCjWiXdkVffI7sKfVwd/J8TSfQ6g='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://hywqqnpqnajyqxktzbog.supabase.co; connect-src https://hywqqnpqnajyqxktzbog.supabase.co; base-uri 'none'; form-action 'none'; manifest-src 'self'; worker-src 'self'">
 <script>if(top!==self){document.documentElement.style.display="none";try{top.location=self.location}catch(e){}}</script>
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow,noarchive">
-<meta name="theme-color" content="#0b3d2e"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="السلطان">
+<meta name="theme-color" content="#0b3d2e"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preconnect" href="https://hywqqnpqnajyqxktzbog.supabase.co" crossorigin><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="السلطان">
 <title>السلطان | الأصناف والأسعار</title>
 <style>
-:root{--ink:#10231b;--g1:#0b3d2e;--g2:#12805c;--gold:#d9a441;--gold2:#f6e3b4;--bg:#f3f1ea;--card:#fff;--mut:#6a7a72}
+:root{--ink:#0f231b;--g1:#0b3d2e;--g2:#12805c;--gold:#d9a441;--gold2:#f6e3b4;--bg:#f4f2ec;--card:#fff;--mut:#68786f;--line:#e6e2d6}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
 body{margin:0;font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;background:var(--bg);color:var(--ink)}
-.hero{position:relative;background:radial-gradient(120% 90% at 85% 0%,#1a9a72 0,transparent 55%),linear-gradient(160deg,var(--g1),#06261c);color:#fff;padding:26px 18px 54px;overflow:hidden}
-.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;border:1px solid #ffffff1f}
+.hero{position:relative;background:radial-gradient(120% 90% at 85% 0%,#1a9a72 0,transparent 55%),linear-gradient(160deg,var(--g1),#06261c);color:#fff;padding:22px 18px 50px;overflow:hidden}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;border:1px solid #ffffff17}
 .hero:before{width:260px;height:260px;left:-90px;top:-80px}.hero:after{width:180px;height:180px;left:-30px;top:30px}
 .logo{display:flex;align-items:center;gap:12px;position:relative;z-index:1}
-.mark{width:54px;height:54px;border-radius:16px;background:linear-gradient(145deg,var(--gold),#b8821f);display:grid;place-items:center;font-size:30px;color:var(--g1);font-weight:900;box-shadow:0 6px 18px #0006}
-.logo h1{margin:0;font-size:30px;letter-spacing:.5px}.logo small{display:block;color:var(--gold2);font-size:13px;margin-top:2px}
-.tag{position:relative;z-index:1;margin:18px 0 0;font-size:22px;line-height:1.5;font-weight:700}
+.mark{width:56px;height:56px;flex:none;border-radius:16px;overflow:hidden;box-shadow:0 8px 20px #00000059}
+.mark img{display:block;width:100%;height:100%}
+.logo h1{margin:0;font-size:29px;letter-spacing:.3px;line-height:1.15}
+.logo small{display:block;color:var(--gold2);font-size:13px;margin-top:3px}
+.tag{position:relative;z-index:1;margin:16px 0 0;font-size:21px;line-height:1.55;font-weight:700}
 .tag em{font-style:normal;color:var(--gold)}
-.cta{display:flex;gap:10px;margin-top:18px;position:relative;z-index:1}
+.cta{display:flex;gap:10px;margin-top:16px;position:relative;z-index:1}
 .cta a{flex:1;text-align:center;text-decoration:none;padding:13px 8px;border-radius:14px;font-weight:700;font-size:15px}
-.cta .wa{background:#25d366;color:#053b1a}.cta .tel{background:#ffffff1c;color:#fff;border:1px solid #ffffff44}
-.stats{display:flex;gap:10px;margin:-30px 14px 0;position:relative;z-index:2}
-.stats div{flex:1;background:var(--card);border-radius:16px;padding:12px 6px;text-align:center;box-shadow:0 8px 22px #0b3d2e22}
-.stats b{display:block;font-size:20px;color:var(--g2)}.stats span{font-size:12px;color:var(--mut)}
-.bar{position:sticky;top:0;z-index:9;background:linear-gradient(var(--bg) 85%,#f3f1ea00);padding:14px 14px 6px}
+.cta .wa{background:#25d366;color:#053b1a;box-shadow:0 6px 16px #00000033}
+.cta .tel{background:#ffffff1c;color:#fff;border:1px solid #ffffff44}
+.stats{display:flex;gap:10px;margin:-28px 14px 0;position:relative;z-index:2}
+.stats div{flex:1;background:var(--card);border-radius:16px;padding:12px 6px;text-align:center;box-shadow:0 8px 22px #0b3d2e1f;border:1px solid #ffffff80}
+.stats b{display:block;font-size:19px;color:var(--g2);line-height:1.3}
+.stats span{font-size:11.5px;color:var(--mut);display:block;margin-top:1px}
+.bar{position:sticky;top:0;z-index:9;background:#f4f2ecf2;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:12px 14px 8px;border-bottom:1px solid #00000008}
 .search{position:relative}
-.search input{width:100%;border:0;background:#fff;border-radius:14px;padding:14px 44px 14px 14px;font-size:16px;font-family:inherit;box-shadow:0 2px 10px #0b3d2e18;outline:2px solid transparent}
-.search input:focus{outline-color:var(--g2)}
-.search i{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-style:normal;font-size:18px;opacity:.6}
-.tabs{display:flex;gap:8px;overflow-x:auto;padding:10px 0 4px;scrollbar-width:none}
+.search input{width:100%;border:1px solid var(--line);background:#fff;border-radius:14px;padding:13px 42px 13px 14px;font-size:16px;font-family:inherit;color:var(--ink);box-shadow:0 2px 10px #0b3d2e12;outline:2px solid transparent;outline-offset:1px}
+.search input:focus{outline-color:var(--g2);border-color:#0b3d2e22}
+.search input::placeholder{color:#93a099}
+.search i{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-style:normal;font-size:17px;opacity:.5;pointer-events:none}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:10px 0 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .tabs::-webkit-scrollbar{display:none}
-.tabs button{flex:none;border:0;background:#fff;color:var(--g1);padding:9px 16px;border-radius:20px;font-size:14px;font-weight:600;font-family:inherit;box-shadow:0 1px 4px #0001}
-.tabs button.on{background:var(--g1);color:#fff}
-.mode{display:flex;background:#e4e1d6;border-radius:12px;padding:4px;margin:8px 0 2px}
-.mode button{flex:1;border:0;background:none;padding:9px;border-radius:9px;font-family:inherit;font-size:14px;font-weight:700;color:var(--mut)}
-.mode button.on{background:#fff;color:var(--g1);box-shadow:0 2px 6px #0002}
-main{padding:6px 14px 10px}
-.count{color:var(--mut);font-size:13px;margin:8px 4px}
-.item{display:flex;gap:12px;background:var(--card);border-radius:18px;padding:12px;margin:10px 0;box-shadow:0 2px 12px #0b3d2e12}
-.ico{position:relative;overflow:hidden;flex:none;width:74px;height:74px;border-radius:16px;display:grid;place-items:center;font-size:26px;font-weight:800;color:var(--g1);background:var(--c,#e8f3ee)}
-.inf{flex:1;min-width:0}.inf h3{margin:0;font-size:16px;line-height:1.35}
-.inf small{display:block;color:var(--mut);font-size:12.5px;margin-top:3px}
+.tabs button{flex:none;border:1px solid #0000000a;background:#fff;color:var(--g1);padding:8px 15px;border-radius:20px;font-size:13.5px;font-weight:600;font-family:inherit;box-shadow:0 1px 4px #0000000f;cursor:pointer}
+.tabs button.on{background:var(--g1);color:#fff;border-color:var(--g1)}
+.mode{display:flex;background:#e7e4d9;border-radius:12px;padding:4px;margin:8px 0 2px}
+.mode button{flex:1;border:0;background:none;padding:9px;border-radius:9px;font-family:inherit;font-size:14px;font-weight:700;color:var(--mut);cursor:pointer}
+.mode button.on{background:#fff;color:var(--g1);box-shadow:0 2px 6px #0000001f}
+main{padding:4px 14px calc(104px + env(safe-area-inset-bottom))}
+.count{color:var(--mut);font-size:12.5px;margin:8px 4px 2px}
+.item{display:flex;gap:12px;background:var(--card);border-radius:18px;padding:12px;margin:10px 0;box-shadow:0 2px 12px #0b3d2e10;border:1px solid #00000008;content-visibility:auto;contain-intrinsic-size:auto 138px}
+.ico{position:relative;overflow:hidden;flex:none;width:76px;height:76px;border-radius:14px;display:grid;place-items:center;font-size:25px;font-weight:800;color:#0b3d2e99;background:var(--c,#e8f3ee);border:1px solid #00000006}
+.inf{flex:1;min-width:0}
+.inf h3{margin:0;font-size:15.5px;line-height:1.4;font-weight:700;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.inf small{display:block;color:var(--mut);font-size:12px;margin-top:3px}
+.badge{display:inline-block;background:#eaf5ef;color:#0c6a48;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:7px;margin-top:5px}
 .pr{display:flex;gap:8px;margin-top:9px}
-.p{flex:1;border-radius:12px;padding:7px 8px;background:#edf6f1}
-.p.w{background:linear-gradient(135deg,#fbf0d3,var(--gold2))}
-.p span{display:block;font-size:11.5px;color:#55675f}.p b{font-size:18px;color:var(--g1)}.p.w b{color:#7a4f00}.p u{text-decoration:none;font-size:12px;font-weight:600}
-.sv{font-size:11.5px;color:#a15c00;font-weight:700;margin-top:6px}
-.badge{display:inline-block;background:#e2f4ea;color:#0c7a50;font-size:11px;font-weight:700;padding:2px 8px;border-radius:8px;margin-inline-start:6px}
-.none{text-align:center;color:var(--mut);padding:40px 10px;font-size:16px}
+.p{flex:1;min-width:0;border-radius:12px;padding:7px 9px;background:#f1f7f3;border:1px solid #00000006}
+.p.w{background:linear-gradient(135deg,#fdf3da,#f8e6bb);border-color:#e8d49a}
+.p span{display:block;font-size:11px;color:#5b6b63;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p b{font-size:17px;color:var(--g1);line-height:1.35}
+.p.w b{color:#7a4f00}
+.p u{text-decoration:none;font-size:11.5px;font-weight:600;opacity:.75}
+.pp{display:block;font-size:10.5px;color:#8a6a2e;margin-top:1px}
+.sv{display:inline-block;font-size:11px;color:#7a4f00;font-weight:700;margin-top:8px;background:#fff4d9;border:1px solid #f0dda6;border-radius:8px;padding:3px 8px}
+.nt{margin:7px 0 0;background:#fff8e3;border:1px solid #f0dda6;color:#7a5a05;border-radius:9px;padding:4px 9px;font-size:12.5px;font-weight:700;display:inline-block;line-height:1.45}
+.none{text-align:center;color:var(--mut);padding:46px 16px;font-size:15px;line-height:1.7}
+.none b{display:block;font-size:26px;color:#b9c4bd;margin-bottom:6px;font-weight:400}
 .why{margin:10px 14px;background:var(--g1);color:#fff;border-radius:20px;padding:18px}
 .why h2{margin:0 0 10px;font-size:18px;color:var(--gold)}
-.why div{display:flex;gap:10px;align-items:flex-start;margin:9px 0;font-size:14px;line-height:1.5}.why i{font-style:normal;font-size:18px;color:var(--gold);font-weight:800}
-footer{text-align:center;color:var(--mut);font-size:12px;padding:16px 14px 90px;line-height:1.8}
-.fab{position:fixed;bottom:16px;left:16px;right:16px;z-index:20;background:#25d366;color:#053b1a;text-decoration:none;text-align:center;font-weight:800;padding:14px;border-radius:16px;box-shadow:0 8px 24px #0005;font-size:16px}
-.ico img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}.pick{position:fixed;inset:0;background:#0008;display:none;align-items:flex-end;justify-content:center;z-index:99}.pick.on{display:flex}.pick div{background:#fff;width:100%;max-width:520px;border-radius:20px 20px 0 0;padding:18px 16px 24px}.pick h4{margin:0 0 12px;font-size:17px;color:var(--g1)}.pick a{display:block;text-align:center;text-decoration:none;font-weight:800;font-size:18px;padding:14px;margin:8px 0;border-radius:14px;background:var(--g2);color:#fff;direction:ltr}.pick a.t{background:var(--gold2);color:var(--g1)}.pick button{width:100%;border:0;background:#eee;border-radius:14px;padding:12px;font-family:inherit;font-size:16px;margin-top:6px}.nt{margin:6px 0 2px;background:#fff6dc;border:1px solid #f0d58a;color:#7a5a05;border-radius:10px;padding:4px 10px;font-size:13px;font-weight:700;display:inline-block}
+.why div{display:flex;gap:10px;align-items:flex-start;margin:9px 0;font-size:14px;line-height:1.55}
+.why i{font-style:normal;font-size:17px;color:var(--gold);font-weight:800;line-height:1.4}
+footer{text-align:center;color:var(--mut);font-size:12px;padding:16px 14px calc(96px + env(safe-area-inset-bottom));line-height:1.9}
+.fab{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom));left:16px;right:16px;z-index:20;background:#25d366;color:#053b1a;text-decoration:none;text-align:center;font-weight:800;padding:14px;border-radius:16px;box-shadow:0 8px 24px #0000004d;font-size:16px}
+.ico img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.pick{position:fixed;inset:0;background:#00000080;display:none;align-items:flex-end;justify-content:center;z-index:99}
+.pick.on{display:flex}
+.pick div{background:#fff;width:100%;max-width:520px;border-radius:20px 20px 0 0;padding:18px 16px calc(24px + env(safe-area-inset-bottom))}
+.pick h4{margin:0 0 12px;font-size:17px;color:var(--g1)}
+.pick a{display:block;text-align:center;text-decoration:none;font-weight:800;font-size:18px;padding:14px;margin:8px 0;border-radius:14px;background:var(--g2);color:#fff;direction:ltr}
+.pick a.t{background:var(--gold2);color:var(--g1)}
+.pick button{width:100%;border:0;background:#eee;border-radius:14px;padding:12px;font-family:inherit;font-size:16px;margin-top:6px;cursor:pointer}
 @keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @keyframes pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
-.item{animation:up .35s ease both}.item:nth-child(2){animation-delay:.04s}.item:nth-child(3){animation-delay:.08s}.item:nth-child(4){animation-delay:.12s}.item:nth-child(n+5){animation-delay:.15s}
+.item{animation:up .3s ease both}
+.item:nth-child(2){animation-delay:.03s}.item:nth-child(3){animation-delay:.06s}.item:nth-child(4){animation-delay:.09s}.item:nth-child(n+5){animation-delay:.12s}
 .stats div{animation:pop .4s ease both}.stats div:nth-child(2){animation-delay:.07s}.stats div:nth-child(3){animation-delay:.14s}
-.logo,.tag,.cta{animation:up .5s ease both}.tag{animation-delay:.08s}.cta{animation-delay:.16s}
-.cta a,.fab,.tabs button,.mode button{transition:transform .15s ease,box-shadow .15s ease}.cta a:active,.fab:active,.tabs button:active,.mode button:active{transform:scale(.96)}
+.logo,.tag,.cta{animation:up .45s ease both}.tag{animation-delay:.07s}.cta{animation-delay:.14s}
+.cta a,.fab,.tabs button,.mode button{transition:transform .15s ease,box-shadow .15s ease}
+.cta a:active,.fab:active,.tabs button:active,.mode button:active{transform:scale(.97)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--g2);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <section class="hero">
- <div class="logo"><div class="mark">س</div><div><h1>السلطان</h1><small>للمنظفات والبقالة</small></div></div>
+ <div class="logo"><div class="mark"><img src="icon.svg" alt="السلطان" width="56" height="56"></div><div><h1>السلطان</h1><small>للمنظفات والبقالة</small></div></div>
  <p class="tag">كل احتياجات بيتك ومحلك<br><em>قطاعي وجملة</em></p>
  <div class="cta"><a class="wa" rel="noopener noreferrer" href="https://wa.me/201031926104">اطلب على واتساب</a><a class="tel" href="tel:+201031926104">اتصل: 0103 192 6104</a></div>
 </section>
 <div class="stats"><div><b id="n1">0</b><span>صنف متاح</span></div><div><b>جملة</b><span>وقطاعي</span></div><div><b>بالجنيه</b><span>المصري</span></div></div>
 <div class="bar">
- <div class="search"><i>⌕</i><input id="q" type="search" placeholder="ابحث عن صنف... مثال: سكر"></div>
- <div class="tabs" id="tabs"></div>
- <div class="mode" id="mode"><button data-m="both" class="on">الاتنين</button><button data-m="r">قطاعي</button><button data-m="w">جملة</button></div>
+ <div class="search"><i>⌕</i><input id="q" type="search" placeholder="ابحث عن صنف... مثال: سكر" aria-label="ابحث عن صنف" autocomplete="off"></div>
+ <div class="tabs" id="tabs" aria-label="أقسام الأصناف"></div>
+ <div class="mode" id="mode" role="group" aria-label="نوع السعر"><button data-m="both" class="on">الاتنين</button><button data-m="r">قطاعي</button><button data-m="w">جملة</button></div>
 </div>
 <main><div class="count" id="count"></div><div id="list"></div></main>
 <section class="why"><h2>ليه السلطان؟</h2>
  <div><i>✓</i><span>سعر الكرتونة أوفر من سعر القطعة، والتوفير مكتوب على كل صنف</span></div>
  <div><i>✓</i><span>أصناف متنوعة من ماركات معروفة في السوق</span></div>
  <div><i>✓</i><span>كلمنا واتساب واسأل عن أي صنف وإحنا نرد عليك</span></div></section>
-<footer>الأسعار بالجنيه المصري وممكن تتغير بدون إشعار.<br>آخر تحديث: <span id="upd"></span><br>© السلطان</footer>
+<footer>الأسعار بالجنيه المصري وممكن تتغير بدون إشعار.<br>الأسعار بتتقري من قاعدة البيانات في كل مرة تفتح الصفحة.<br>آخر قراءة: <span id="upd">—</span><br>© السلطان</footer>
 <a class="fab" rel="noopener noreferrer" href="https://wa.me/201031926104">اسأل أو اطلب على واتساب</a>
 <script>
 const norm=s=>String(s).toLowerCase().replace(/[\u064B-\u0652\u0640]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/ؤ/g,"و").replace(/ئ/g,"ي").replace(/[\u0660-\u0669]/g,d=>d.charCodeAt(0)-1632);
@@ -88,7 +112,6 @@ const SYN={"\u0645\u062d\u0627\u0631\u0645":"مناديل","معكرونه":"م�
 const tokVars=t=>{t=t.replace(/^ال(?=.{2})/,"");t=SYN[t]||t;const v=new Set([t]);if(t[0]=="ا"&&t.length>2)v.add(t.slice(1));else v.add("ا"+t);return [...v]};
 const hay=(a,b)=>norm(a+" "+b);
 const match=(h,q)=>{const ws=h.split(/\s+/).map(w=>w.replace(/^ال(?=.{2})/,""));const ts=norm(q).split(/\s+/).filter(Boolean);return ts.every(t=>tokVars(t).some(v=>ws.some(w=>w.startsWith(v))))};
-// SAMPLE DATA: later this array is read from the shop's Google Sheet
 const SB="https://hywqqnpqnajyqxktzbog.supabase.co",KEY="sb_publishable_E7qOJC9qD6IDzKxYRcwtVA_too8_2nA";
 let items=[];
 const esc=s=>String(s).replace(/[&<>"'`]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;","`":"&#96;"}[c]));
@@ -98,27 +121,32 @@ document.addEventListener("error",e=>{if(e.target&&e.target.tagName=="IMG")e.tar
 const pal=["#e3f1fb","#fdf0d9","#efe8fb","#e4f5e6","#fde6e6","#e9eefb"];const colors=new Proxy({},{get:(o,k)=>pal[[...String(k)].reduce((a,c)=>a+c.charCodeAt(0),0)%pal.length]});
 let cats=["الكل"],cat="الكل",mode="both";
 const f=n=>Number(n).toLocaleString("ar-EG");
+const listEl=document.getElementById("list"),countEl=document.getElementById("count"),tabsEl=document.getElementById("tabs");
 function draw(){
  const q=document.getElementById("q").value.trim();
  const r=items.filter(i=>(cat=="الكل"||i[0]==cat)&&match(i[9],q));
- document.getElementById("count").textContent=r.length+" صنف";
- document.getElementById("list").innerHTML=r.length?r.map(i=>{
+ countEl.textContent=r.length+" صنف";
+ listEl.innerHTML=r.length?r.map(i=>{
   const kg=i[8];
   const per=kg?"للكيلو":"للقطعة";
   const cnt=kg?i[4]+" كجم":i[4]+" قطعة";
-  const full=i[4]*i[5],save=full-i[6],pc=Math.round(save/full*100);
-  return `<div class="item"><div class="ico" style="--c:${colors[i[0]]}">${i[7]?`<img src="${esc(i[7])}" alt="" loading="lazy">`:""}<span>${esc(i[2].trim()[0]||"")}</span></div><div class="inf"><h3>${esc(i[2])}<span class="badge">${esc(i[0])}</span></h3><small>${esc(i[3])} فيها ${cnt}</small>${i[10]?`<div class="nt">${esc(i[10])}</div>`:""}<div class="pr">`+
+  const full=i[4]*i[5],save=full-i[6],pc=full>0?Math.round(save/full*100):0;
+  const unit=i[4]>1&&i[6]>0?Math.round(i[6]/i[4]):0;
+  return `<div class="item"><div class="ico" style="--c:${colors[i[0]]}">${i[7]?`<img src="${esc(i[7])}" alt="${esc(i[2])}" loading="lazy" decoding="async">`:""}<span>${esc(i[2].trim()[0]||"")}</span></div><div class="inf"><h3>${esc(i[2])}</h3><span class="badge">${esc(i[0])}</span><small>${esc(i[3])} فيها ${cnt}</small>${i[10]?`<div class="nt">${esc(i[10])}</div>`:""}<div class="pr">`+
   (mode!="w"?`<div class="p"><span>قطاعي ${per}</span><b>${f(i[5])}</b> <u>ج</u></div>`:"")+
-  (mode!="r"?`<div class="p w"><span>جملة: ${esc(i[3])} كاملة</span><b>${f(i[6])}</b> <u>ج</u></div>`:"")+
-  `</div>${mode=="both"?`<div class="sv">لو اشتريت ${esc(i[3])} كاملة توفّر ${f(save)} ج (${f(pc)}٪) عن شراء ${cnt} قطاعي</div>`:""}</div></div>`}).join(""):'<div class="none">مفيش صنف بالاسم ده<br>اسأل علينا واتساب</div>';
- document.getElementById("tabs").innerHTML=cats.map((c,k)=>`<button class="${c==cat?"on":""}" data-k="${k}">${esc(c)}</button>`).join("");
+  (mode!="r"?`<div class="p w"><span>جملة (${esc(i[3])})</span><b>${f(i[6])}</b> <u>ج</u>${unit?`<span class="pp">القطعة = ${f(unit)} ج</span>`:""}</div>`:"")+
+  `</div>${mode=="both"&&save>0?`<div class="sv">توفير ${f(save)} ج (${f(pc)}٪) لو خدت الكرتونة</div>`:""}</div></div>`}).join(""):'<div class="none"><b>⌕</b>مفيش صنف بالاسم ده<br>اسأل علينا واتساب</div>';
+ tabsEl.querySelectorAll("button").forEach(b=>b.classList.toggle("on",cats[+b.dataset.k]==cat));
 }
+function buildTabs(){
+ tabsEl.innerHTML=cats.map((c,k)=>`<button data-k="${k}" class="${c==cat?"on":""}">${esc(c)}</button>`).join("");
+}
+let tid=0;
 document.querySelectorAll("#mode button").forEach(b=>b.onclick=()=>{mode=b.dataset.m;document.querySelectorAll("#mode button").forEach(x=>x.classList.toggle("on",x==b));draw()});
-document.getElementById("tabs").addEventListener("click",e=>{const b=e.target.closest("button[data-k]");if(b){cat=cats[+b.dataset.k];draw()}});
-document.getElementById("q").oninput=draw;
-document.getElementById("upd").textContent=new Date().toLocaleDateString("ar-EG");
+tabsEl.addEventListener("click",e=>{const b=e.target.closest("button[data-k]");if(b){cat=cats[+b.dataset.k];draw()}});
+document.getElementById("q").oninput=()=>{clearTimeout(tid);tid=setTimeout(draw,120)};
 async function load(){
- document.getElementById("list").innerHTML='<div class="none">جاري تحميل الأصناف...</div>';
+ listEl.innerHTML='<div class="none">جاري تحميل الأصناف...</div>';
  try{
   const r=await fetch(SB+"/rest/v1/products?select=*&order=sort.asc,id.asc",{headers:{apikey:KEY,Authorization:"Bearer "+KEY}});
   if(!r.ok)throw 0;
@@ -126,12 +154,13 @@ async function load(){
   items=d.map(p=>[String(p.category),"",String(p.name),String(p.unit),Number(p.pieces)||1,Number(p.retail)||0,Number(p.carton)||0,okPhoto(p.photo||"")?p.photo:"",!!p.by_weight,hay(p.name+" "+(p.note||""),p.category),String(p.note||"").slice(0,120)]);
   cats=["الكل",...new Set(items.map(i=>i[0]))];
   document.getElementById("n1").textContent=f(items.length);
+  buildTabs();
   draw();
- }catch(e){document.getElementById("list").innerHTML='<div class="none">تعذر تحميل الأصناف الآن.<br>جرّب تاني بعد شوية أو كلمنا واتساب</div>'}
+  document.getElementById("upd").textContent=new Date().toLocaleTimeString("ar-EG",{hour:"2-digit",minute:"2-digit"});
+ }catch(e){listEl.innerHTML='<div class="none"><b>!</b>تعذر تحميل الأصناف الآن.<br>جرّب تاني بعد شوية أو كلمنا واتساب</div>'}
 }
 load();
 
-// phone numbers of the shop: add or remove numbers here (digits with country code, no plus)
 const PHONES=["201031926104","201006028516"];
 const fmt=n=>"0"+n.slice(2,5)+" "+n.slice(5,8)+" "+n.slice(8);
 (function(){
