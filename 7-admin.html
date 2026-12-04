@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b3d2e">
+<title>إدارة أصناف السلطان</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--g1:#0b3d2e;--g2:#12805c;--gold:#d9a441;--bg:#f3f1ea;--red:#c0392b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:#10231b;font-size:17px}
+header{background:linear-gradient(160deg,var(--g1),#06261c);color:#fff;padding:16px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10}
+header h1{margin:0;font-size:20px}header button{background:#ffffff22;color:#fff;border:0;border-radius:10px;padding:8px 12px;font-family:inherit;font-size:14px}
+.wrap{padding:14px;max-width:640px;margin:auto}
+.card{background:#fff;border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 2px 10px #0b3d2e14}
+label{display:block;font-weight:700;margin:12px 0 6px;font-size:15px}
+input,select{width:100%;padding:14px;border:2px solid #d6ded9;border-radius:12px;font-size:18px;font-family:inherit;background:#fff}
+input:focus,select:focus{outline:none;border-color:var(--g2)}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:16px;font-size:19px;font-weight:800;font-family:inherit;margin-top:14px;color:#fff;background:var(--g2)}
+.btn.add{background:var(--gold);color:#3b2a00;position:sticky;top:64px}
+.btn.red{background:var(--red)}.btn.gray{background:#8a9690}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.p{display:flex;gap:12px;align-items:center}
+.th{flex:none;width:64px;height:64px;border-radius:14px;background:#e3f1fb;display:grid;place-items:center;font-weight:800;font-size:24px;color:var(--g1);overflow:hidden}
+.th img{width:100%;height:100%;object-fit:cover}
+.pi{flex:1;min-width:0}.pi b{display:block;font-size:17px}.pi span{color:#5d6e66;font-size:14px}
+.ed{background:var(--g1);color:#fff;border:0;border-radius:12px;padding:12px 18px;font-size:16px;font-family:inherit;font-weight:700}
+.msg{padding:12px;border-radius:12px;margin:10px 0;font-weight:700}.ok{background:#e2f4ea;color:#0c6a46}.er{background:#fde8e6;color:#a1281c}
+#photoPrev{width:100%;height:200px;object-fit:cover;border-radius:14px;background:#eef2ef;display:none;margin-top:8px}
+.hint{font-size:13px;color:#6a7a72;margin-top:4px}
+.hide{display:none}
+.chk{display:flex;align-items:center;gap:10px;margin-top:14px;font-weight:700}.chk input{width:26px;height:26px}
+.search{margin:10px 0}
+</style></head><body>
+<header><h1>إدارة أصناف السلطان</h1><button id="out" class="hide">خروج</button></header>
+<div class="wrap">
+<div id="msg"></div>
+
+<div id="login" class="card">
+ <label>كلمة السر</label>
+ <input id="pw" type="password" autocomplete="current-password" placeholder="اكتب كلمة السر">
+ <button class="btn" id="go">دخول</button>
+</div>
+
+<div id="list" class="hide">
+ <button class="btn add" id="new">+ إضافة صنف جديد</button>
+ <div class="search"><input id="q" type="search" placeholder="ابحث عن صنف..."></div>
+ <div id="items"></div>
+</div>
+
+<div id="form" class="card hide">
+ <h2 id="ft" style="margin:0">صنف جديد</h2>
+ <label>اسم الصنف</label><input id="f_name" placeholder="مثال: سائل أطباق 750 مل">
+ <label>القسم</label><input id="f_cat" list="cats" placeholder="مثال: منظفات"><datalist id="cats"></datalist>
+ <div class="row">
+  <div><label>بيتباع في</label><select id="f_unit"><option>كرتونة</option><option>شيكارة</option><option>علبة</option><option>دستة</option></select></div>
+  <div><label>العدد جوه الواحدة</label><input id="f_pieces" type="number" inputmode="numeric" min="1" value="12"></div>
+ </div>
+ <label class="chk"><input id="f_w" type="checkbox"> بيتباع بالكيلو (مش بالقطعة)</label>
+ <label>سعر القطاعي (للقطعة أو للكيلو) بالجنيه</label><input id="f_retail" type="number" inputmode="decimal" step="0.01" min="0">
+ <label>سعر الجملة (للكرتونة أو الشيكارة كلها) بالجنيه</label><input id="f_carton" type="number" inputmode="decimal" step="0.01" min="0">
+ <label>صورة الصنف</label>
+ <input id="f_photo" type="file" accept="image/*">
+ <div class="hint">اضغط واختار "الكاميرا" عشان تصور، أو اختار صورة من المعرض.</div>
+ <img id="photoPrev" alt="">
+ <button class="btn" id="save">حفظ</button>
+ <button class="btn gray" id="cancel">رجوع</button>
+ <button class="btn red hide" id="del">مسح الصنف</button>
+</div>
+</div>
+<script>
+const SB="https://hywqqnpqnajyqxktzbog.supabase.co",KEY="sb_publishable_E7qOJC9qD6IDzKxYRcwtVA_too8_2nA";
+const EMAIL="laylal6894514+shop@gmail.com";
+const sb=supabase.createClient(SB,KEY);
+const $=id=>document.getElementById(id);
+let rows=[],cur=null,newPhoto=null,busy=false;
+const f=n=>Number(n).toLocaleString("ar-EG");
+function msg(t,ok){$("msg").innerHTML=t?`<div class="msg ${ok?"ok":"er"}">${t}</div>`:"";if(t)scrollTo(0,0)}
+function show(w){["login","list","form"].forEach(x=>$(x).classList.toggle("hide",x!=w));$("out").classList.toggle("hide",w=="login")}
+async function boot(){const{data}=await sb.auth.getSession();if(data.session){await loadRows();show("list")}else show("login")}
+$("go").onclick=async()=>{
+ const pw=$("pw").value;if(!pw)return msg("اكتب كلمة السر");
+ $("go").disabled=true;msg("");
+ const{error}=await sb.auth.signInWithPassword({email:EMAIL,password:pw});
+ $("go").disabled=false;
+ if(error)return msg("كلمة السر غلط. جرّب تاني.");
+ $("pw").value="";await loadRows();show("list")};
+$("pw").onkeydown=e=>{if(e.key=="Enter")$("go").click()};
+$("out").onclick=async()=>{await sb.auth.signOut();msg("");show("login")};
+async function loadRows(){
+ const{data,error}=await sb.from("products").select("*").order("sort").order("id");
+ if(error)return msg("حصلت مشكلة في تحميل الأصناف");
+ rows=data;drawList();
+ $("cats").innerHTML=[...new Set(rows.map(r=>r.category))].map(c=>`<option value="${c}">`).join("")}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function drawList(){
+ const q=$("q").value.trim();
+ $("items").innerHTML=rows.filter(r=>r.name.includes(q)).map(r=>`<div class="card"><div class="p"><div class="th">${r.photo?`<img src="${esc(r.photo)}" onerror="this.remove()">`:""}${esc(r.name.trim()[0]||"")}</div><div class="pi"><b>${esc(r.name)}</b><span>${esc(r.category)} - قطاعي ${f(r.retail)} ج - جملة ${f(r.carton)} ج</span></div><button class="ed" onclick="edit(${r.id})">تعديل</button></div></div>`).join("")||'<div class="card">مفيش أصناف</div>'}
+$("q").oninput=drawList;
+function fill(r){
+ cur=r;newPhoto=null;
+ $("ft").textContent=r?"تعديل صنف":"صنف جديد";
+ $("f_name").value=r?r.name:"";$("f_cat").value=r?r.category:"";
+ $("f_unit").value=r?r.unit:"كرتونة";$("f_pieces").value=r?r.pieces:12;
+ $("f_w").checked=r?r.by_weight:false;
+ $("f_retail").value=r?r.retail:"";$("f_carton").value=r?r.carton:"";
+ $("f_photo").value="";
+ const pp=$("photoPrev");if(r&&r.photo){pp.src=r.photo;pp.style.display="block"}else{pp.style.display="none"}
+ $("del").classList.toggle("hide",!r);msg("");show("form");scrollTo(0,0)}
+window.edit=id=>fill(rows.find(r=>r.id==id));
+$("new").onclick=()=>fill(null);
+$("cancel").onclick=()=>{msg("");show("list")};
+function resize(file){return new Promise((res,rej)=>{
+ const img=new Image,u=URL.createObjectURL(file);
+ img.onload=()=>{const m=900,k=Math.min(1,m/Math.max(img.width,img.height));
+  const c=document.createElement("canvas");c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
+  c.getContext("2d").drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);
+  c.toBlob(b=>b?res(b):rej(),"image/jpeg",.82)};
+ img.onerror=rej;img.src=u})}
+$("f_photo").onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;
+ try{newPhoto=await resize(file);const pp=$("photoPrev");pp.src=URL.createObjectURL(newPhoto);pp.style.display="block"}
+ catch(x){newPhoto=null;msg("الصورة دي مش شغالة، جرّب صورة تانية")}};
+$("save").onclick=async()=>{
+ if(busy)return;
+ const name=$("f_name").value.trim(),cat=$("f_cat").value.trim();
+ const retail=parseFloat($("f_retail").value),carton=parseFloat($("f_carton").value),pieces=parseInt($("f_pieces").value);
+ if(!name)return msg("اكتب اسم الصنف");
+ if(!cat)return msg("اكتب القسم");
+ if(!(retail>=0)||!(carton>=0)||isNaN(retail)||isNaN(carton))return msg("اكتب السعرين بالأرقام");
+ if(!(pieces>=1))return msg("اكتب العدد جوه الواحدة");
+ busy=true;$("save").disabled=true;$("save").textContent="جاري الحفظ...";msg("");
+ try{
+  let photo=cur?cur.photo:null;
+  if(newPhoto){
+   const path=Date.now()+"-"+Math.random().toString(36).slice(2,8)+".jpg";
+   const{error:ue}=await sb.storage.from("photos").upload(path,newPhoto,{contentType:"image/jpeg"});
+   if(ue)throw ue;
+   photo=SB+"/storage/v1/object/public/photos/"+path}
+  const rec={name,category:cat,unit:$("f_unit").value,pieces,by_weight:$("f_w").checked,retail,carton,photo};
+  const q=cur?sb.from("products").update(rec).eq("id",cur.id):sb.from("products").insert({...rec,sort:(rows.reduce((a,r)=>Math.max(a,r.sort),0)+1)});
+  const{error}=await q;if(error)throw error;
+  await loadRows();show("list");msg("تم الحفظ ✓ والتغيير ظهر في الموقع",true)
+ }catch(e){msg("مش قادر يحفظ. اتأكد إن النت شغال وجرّب تاني.")}
+ busy=false;$("save").disabled=false;$("save").textContent="حفظ"};
+$("del").onclick=async()=>{
+ if(!cur||!confirm("متأكد إنك عايز تمسح "+cur.name+"؟"))return;
+ const{error}=await sb.from("products").delete().eq("id",cur.id);
+ if(error)return msg("مش قادر يمسح، جرّب تاني");
+ await loadRows();show("list");msg("تم مسح الصنف",true)};
+sb.auth.onAuthStateChange((ev)=>{if(ev=="SIGNED_OUT")show("login")});
+boot();
+</script></body></html>
