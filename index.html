@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-l456M5D0rkWgtytGNWWIQaITftsBgfnZhGylWzyrN0M=' 'sha256-3urqY26adqmWhC+pZZHs7jNed38LpGNqM2gbhEs+qkc='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://hywqqnpqnajyqxktzbog.supabase.co; connect-src https://hywqqnpqnajyqxktzbog.supabase.co; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-l456M5D0rkWgtytGNWWIQaITftsBgfnZhGylWzyrN0M=' 'sha256-KuQARsrt5/MXvQwrT5e+RO6DM4PivFgk2+i73ykHtZc='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://hywqqnpqnajyqxktzbog.supabase.co; connect-src https://hywqqnpqnajyqxktzbog.supabase.co; base-uri 'none'; form-action 'none'">
 <script>if(top!==self){document.documentElement.style.display="none";try{top.location=self.location}catch(e){}}</script>
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow,noarchive">
@@ -59,7 +59,7 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:16px 14px 90px;
 <section class="hero">
  <div class="logo"><div class="mark">س</div><div><h1>السلطان</h1><small>للمنظفات والبقالة</small></div></div>
  <p class="tag">كل احتياجات بيتك ومحلك<br>بأحسن سعر <em>قطاعي وجملة</em></p>
- <div class="cta"><a class="wa" rel="noopener noreferrer" href="https://wa.me/200000000000">اطلب على واتساب</a><a class="tel" href="tel:+200000000000">اتصل: 0100 000 0000</a></div>
+ <div class="cta"><a class="wa" rel="noopener noreferrer" href="https://wa.me/201031926104">اطلب على واتساب</a><a class="tel" href="tel:+201031926104">اتصل: 0103 192 6104</a></div>
 </section>
 <div class="stats"><div><b id="n1">0</b><span>صنف متاح</span></div><div><b>جملة</b><span>وقطاعي</span></div><div><b>أسعار</b><span>محدّثة</span></div></div>
 <div class="bar">
@@ -73,8 +73,13 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:16px 14px 90px;
  <div><i>✓</i><span>أصناف متنوعة من أحسن الماركات</span></div>
  <div><i>✓</i><span>كلمنا واتساب واسأل عن أي صنف وإحنا نرد عليك</span></div></section>
 <footer>الأسعار بالجنيه المصري وممكن تتغير بدون إشعار.<br>آخر تحديث: <span id="upd"></span><br>© السلطان</footer>
-<a class="fab" rel="noopener noreferrer" href="https://wa.me/200000000000">اسأل أو اطلب على واتساب</a>
+<a class="fab" rel="noopener noreferrer" href="https://wa.me/201031926104">اسأل أو اطلب على واتساب</a>
 <script>
+const norm=s=>String(s).toLowerCase().replace(/[\u064B-\u0652\u0640]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/ؤ/g,"و").replace(/ئ/g,"ي").replace(/[\u0660-\u0669]/g,d=>d.charCodeAt(0)-1632);
+const SYN={"معكرونه":"مكرونه","ماكرونه":"مكرونه","باستا":"مكرونه","شامبوا":"شامبو"};
+const tokVars=t=>{t=t.replace(/^ال(?=.{2})/,"");t=SYN[t]||t;const v=new Set([t]);if(t[0]=="ا"&&t.length>2)v.add(t.slice(1));else v.add("ا"+t);return [...v]};
+const hay=(a,b)=>norm(a+" "+b);
+const match=(h,q)=>{const ws=h.split(/\s+/).map(w=>w.replace(/^ال(?=.{2})/,""));const ts=norm(q).split(/\s+/).filter(Boolean);return ts.every(t=>tokVars(t).some(v=>ws.some(w=>w.startsWith(v))))};
 // SAMPLE DATA: later this array is read from the shop's Google Sheet
 const SB="https://hywqqnpqnajyqxktzbog.supabase.co",KEY="sb_publishable_E7qOJC9qD6IDzKxYRcwtVA_too8_2nA";
 let items=[];
@@ -87,7 +92,7 @@ let cats=["الكل"],cat="الكل",mode="both";
 const f=n=>Number(n).toLocaleString("ar-EG");
 function draw(){
  const q=document.getElementById("q").value.trim();
- const r=items.filter(i=>(cat=="الكل"||i[0]==cat)&&i[2].includes(q));
+ const r=items.filter(i=>(cat=="الكل"||i[0]==cat)&&match(i[9],q));
  document.getElementById("count").textContent=r.length+" صنف";
  document.getElementById("list").innerHTML=r.length?r.map(i=>{
   const kg=i[8];
@@ -110,7 +115,7 @@ async function load(){
   const r=await fetch(SB+"/rest/v1/products?select=*&order=sort.asc,id.asc",{headers:{apikey:KEY,Authorization:"Bearer "+KEY}});
   if(!r.ok)throw 0;
   const d=await r.json();
-  items=d.map(p=>[String(p.category),"",String(p.name),String(p.unit),Number(p.pieces)||1,Number(p.retail)||0,Number(p.carton)||0,okPhoto(p.photo||"")?p.photo:"",!!p.by_weight]);
+  items=d.map(p=>[String(p.category),"",String(p.name),String(p.unit),Number(p.pieces)||1,Number(p.retail)||0,Number(p.carton)||0,okPhoto(p.photo||"")?p.photo:"",!!p.by_weight,hay(p.name,p.category)]);
   cats=["الكل",...new Set(items.map(i=>i[0]))];
   document.getElementById("n1").textContent=f(items.length);
   draw();
