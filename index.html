@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-l456M5D0rkWgtytGNWWIQaITftsBgfnZhGylWzyrN0M=' 'sha256-ZFmDJzfH3KgpJ5LDPzCrqXCPrY5XEpQkqxzt+xMnvbc='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://hywqqnpqnajyqxktzbog.supabase.co; connect-src https://hywqqnpqnajyqxktzbog.supabase.co; base-uri 'none'; form-action 'none'; manifest-src 'self'; worker-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-l456M5D0rkWgtytGNWWIQaITftsBgfnZhGylWzyrN0M=' 'sha256-XvgQGH3azPEmO9ZHjlOAG9NOonC0lcm24X35GzBXH6g='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://hywqqnpqnajyqxktzbog.supabase.co; connect-src https://hywqqnpqnajyqxktzbog.supabase.co; base-uri 'none'; form-action 'none'; manifest-src 'self'; worker-src 'self'">
 <script>if(top!==self){document.documentElement.style.display="none";try{top.location=self.location}catch(e){}}</script>
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow,noarchive">
@@ -55,6 +55,7 @@ main{padding:4px 14px calc(104px + env(safe-area-inset-bottom))}
 .p{flex:1;min-width:0;border-radius:12px;padding:7px 9px;background:#f1f7f3;border:1px solid #00000006}
 .p.w{background:linear-gradient(135deg,#fdf3da,#f8e6bb);border-color:#e8d49a}
 .p span{display:block;font-size:11px;color:#5b6b63;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p .v{display:block;white-space:nowrap}
 .p b{font-size:17px;color:var(--g1);line-height:1.35}
 .p.w b{color:#7a4f00}
 .p u{text-decoration:none;font-size:11.5px;font-weight:600;opacity:.75}
@@ -133,8 +134,8 @@ function draw(){
   const full=i[4]*i[5],save=full-i[6],pc=full>0?Math.round(save/full*100):0;
   const unit=i[4]>1&&i[6]>0?Math.round(i[6]/i[4]):0;
   return `<div class="item"><div class="ico" style="--c:${colors[i[0]]}">${i[7]?`<img src="${esc(i[7])}" alt="${esc(i[2])}" loading="lazy" decoding="async">`:""}<span>${esc(i[2].trim()[0]||"")}</span></div><div class="inf"><h3>${esc(i[2])} <span class="badge">${esc(i[0])}</span></h3><small>${esc(i[3])} فيها ${cnt}</small>${i[10]?`<div class="nt">${esc(i[10])}</div>`:""}<div class="pr">`+
-  (mode!="w"?`<div class="p"><span>قطاعي ${per}</span><b>${f(i[5])}</b> <u>ج</u></div>`:"")+
-  (mode!="r"?`<div class="p w"><span>جملة (${esc(i[3])})</span><b>${f(i[6])}</b> <u>ج</u>${unit?`<span class="pp">القطعة = ${f(unit)} ج</span>`:""}</div>`:"")+
+  (mode!="w"?`<div class="p"><span>قطاعي ${per}</span><span class="v"><b>${f(i[5])}</b> <u>ج</u></span></div>`:"")+
+  (mode!="r"?`<div class="p w"><span>جملة (${esc(i[3])})</span><span class="v"><b>${f(i[6])}</b> <u>ج</u></span>${unit?`<span class="pp">القطعة = ${f(unit)} ج</span>`:""}</div>`:"")+
   `</div>${mode=="both"&&save>0?`<div class="sv">توفير ${f(save)} ج (${f(pc)}٪) لو خدت الكرتونة</div>`:""}</div></div>`}).join(""):'<div class="none"><b>⌕</b>مفيش صنف بالاسم ده<br>اسأل علينا واتساب</div>';
  tabsEl.querySelectorAll("button").forEach(b=>b.classList.toggle("on",cats[+b.dataset.k]==cat));
 }
