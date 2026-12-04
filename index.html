@@ -1,6 +1,10 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-l456M5D0rkWgtytGNWWIQaITftsBgfnZhGylWzyrN0M=' 'sha256-3urqY26adqmWhC+pZZHs7jNed38LpGNqM2gbhEs+qkc='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://hywqqnpqnajyqxktzbog.supabase.co; connect-src https://hywqqnpqnajyqxktzbog.supabase.co; base-uri 'none'; form-action 'none'">
+<script>if(top!==self){document.documentElement.style.display="none";try{top.location=self.location}catch(e){}}</script>
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="theme-color" content="#0b3d2e">
 <title>السلطان | الأصناف والأسعار</title>
 <style>
@@ -55,7 +59,7 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:16px 14px 90px;
 <section class="hero">
  <div class="logo"><div class="mark">س</div><div><h1>السلطان</h1><small>للمنظفات والبقالة</small></div></div>
  <p class="tag">كل احتياجات بيتك ومحلك<br>بأحسن سعر <em>قطاعي وجملة</em></p>
- <div class="cta"><a class="wa" href="https://wa.me/200000000000">اطلب على واتساب</a><a class="tel" href="tel:+200000000000">اتصل: 0100 000 0000</a></div>
+ <div class="cta"><a class="wa" rel="noopener noreferrer" href="https://wa.me/200000000000">اطلب على واتساب</a><a class="tel" href="tel:+200000000000">اتصل: 0100 000 0000</a></div>
 </section>
 <div class="stats"><div><b id="n1">0</b><span>صنف متاح</span></div><div><b>جملة</b><span>وقطاعي</span></div><div><b>أسعار</b><span>محدّثة</span></div></div>
 <div class="bar">
@@ -69,11 +73,14 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:16px 14px 90px;
  <div><i>✓</i><span>أصناف متنوعة من أحسن الماركات</span></div>
  <div><i>✓</i><span>كلمنا واتساب واسأل عن أي صنف وإحنا نرد عليك</span></div></section>
 <footer>الأسعار بالجنيه المصري وممكن تتغير بدون إشعار.<br>آخر تحديث: <span id="upd"></span><br>© السلطان</footer>
-<a class="fab" href="https://wa.me/200000000000">اسأل أو اطلب على واتساب</a>
+<a class="fab" rel="noopener noreferrer" href="https://wa.me/200000000000">اسأل أو اطلب على واتساب</a>
 <script>
 // SAMPLE DATA: later this array is read from the shop's Google Sheet
 const SB="https://hywqqnpqnajyqxktzbog.supabase.co",KEY="sb_publishable_E7qOJC9qD6IDzKxYRcwtVA_too8_2nA";
 let items=[];
+const esc=s=>String(s).replace(/[&<>"'`]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;","`":"&#96;"}[c]));
+const okPhoto=u=>/^https:\/\/hywqqnpqnajyqxktzbog\.supabase\.co\/storage\/v1\/object\/public\/photos\/[\w.-]+$/.test(u)||/^data:image\/(png|jpeg|webp|svg\+xml);base64,[A-Za-z0-9+\/=]+$/.test(u);
+document.addEventListener("error",e=>{if(e.target&&e.target.tagName=="IMG")e.target.remove()},true);
 
 const pal=["#e3f1fb","#fdf0d9","#efe8fb","#e4f5e6","#fde6e6","#e9eefb"];const colors=new Proxy({},{get:(o,k)=>pal[[...String(k)].reduce((a,c)=>a+c.charCodeAt(0),0)%pal.length]});
 let cats=["الكل"],cat="الكل",mode="both";
@@ -87,13 +94,14 @@ function draw(){
   const per=kg?"للكيلو":"للقطعة";
   const cnt=kg?i[4]+" كجم":i[4]+" قطعة";
   const full=i[4]*i[5],save=full-i[6],pc=Math.round(save/full*100);
-  return `<div class="item"><div class="ico" style="--c:${colors[i[0]]}">${i[7]?`<img src="${i[7]}" alt="" loading="lazy" onerror="this.remove()">`:""}<span>${i[2].trim()[0]}</span></div><div class="inf"><h3>${i[2]}<span class="badge">${i[0]}</span></h3><small>${i[3]} فيها ${cnt}</small><div class="pr">`+
+  return `<div class="item"><div class="ico" style="--c:${colors[i[0]]}">${i[7]?`<img src="${esc(i[7])}" alt="" loading="lazy">`:""}<span>${esc(i[2].trim()[0]||"")}</span></div><div class="inf"><h3>${esc(i[2])}<span class="badge">${esc(i[0])}</span></h3><small>${esc(i[3])} فيها ${cnt}</small><div class="pr">`+
   (mode!="w"?`<div class="p"><span>قطاعي ${per}</span><b>${f(i[5])}</b> <u>ج</u></div>`:"")+
-  (mode!="r"?`<div class="p w"><span>جملة: ${i[3]} كاملة</span><b>${f(i[6])}</b> <u>ج</u></div>`:"")+
-  `</div>${mode=="both"?`<div class="sv">لو اشتريت ${i[3]} كاملة توفّر ${f(save)} ج (${f(pc)}٪) عن شراء ${cnt} قطاعي</div>`:""}</div></div>`}).join(""):'<div class="none">مفيش صنف بالاسم ده<br>اسأل علينا واتساب</div>';
- document.getElementById("tabs").innerHTML=cats.map(c=>`<button class="${c==cat?"on":""}" onclick="cat='${c}';draw()">${c}</button>`).join("");
+  (mode!="r"?`<div class="p w"><span>جملة: ${esc(i[3])} كاملة</span><b>${f(i[6])}</b> <u>ج</u></div>`:"")+
+  `</div>${mode=="both"?`<div class="sv">لو اشتريت ${esc(i[3])} كاملة توفّر ${f(save)} ج (${f(pc)}٪) عن شراء ${cnt} قطاعي</div>`:""}</div></div>`}).join(""):'<div class="none">مفيش صنف بالاسم ده<br>اسأل علينا واتساب</div>';
+ document.getElementById("tabs").innerHTML=cats.map((c,k)=>`<button class="${c==cat?"on":""}" data-k="${k}">${esc(c)}</button>`).join("");
 }
 document.querySelectorAll("#mode button").forEach(b=>b.onclick=()=>{mode=b.dataset.m;document.querySelectorAll("#mode button").forEach(x=>x.classList.toggle("on",x==b));draw()});
+document.getElementById("tabs").addEventListener("click",e=>{const b=e.target.closest("button[data-k]");if(b){cat=cats[+b.dataset.k];draw()}});
 document.getElementById("q").oninput=draw;
 document.getElementById("upd").textContent=new Date().toLocaleDateString("ar-EG");
 async function load(){
@@ -102,7 +110,7 @@ async function load(){
   const r=await fetch(SB+"/rest/v1/products?select=*&order=sort.asc,id.asc",{headers:{apikey:KEY,Authorization:"Bearer "+KEY}});
   if(!r.ok)throw 0;
   const d=await r.json();
-  items=d.map(p=>[p.category,"",p.name,p.unit,p.pieces,Number(p.retail),Number(p.carton),p.photo||"",p.by_weight]);
+  items=d.map(p=>[String(p.category),"",String(p.name),String(p.unit),Number(p.pieces)||1,Number(p.retail)||0,Number(p.carton)||0,okPhoto(p.photo||"")?p.photo:"",!!p.by_weight]);
   cats=["الكل",...new Set(items.map(i=>i[0]))];
   document.getElementById("n1").textContent=f(items.length);
   draw();
