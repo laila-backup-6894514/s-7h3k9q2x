@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net 'sha256-l456M5D0rkWgtytGNWWIQaITftsBgfnZhGylWzyrN0M=' 'sha256-Y1itTI7xsbVmtdCJTIdy6PdOd1R/4vKVAcSMwA95TbU='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://hywqqnpqnajyqxktzbog.supabase.co; connect-src https://hywqqnpqnajyqxktzbog.supabase.co; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net 'sha256-l456M5D0rkWgtytGNWWIQaITftsBgfnZhGylWzyrN0M=' 'sha256-Hq/G5sQtmip6N1mk/Pf5kEGpUCwTGszKdKdKSzWkAVE='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://hywqqnpqnajyqxktzbog.supabase.co; connect-src https://hywqqnpqnajyqxktzbog.supabase.co; base-uri 'none'; form-action 'none'">
 <script>if(top!==self){document.documentElement.style.display="none";try{top.location=self.location}catch(e){}}</script>
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow,noarchive">
@@ -62,6 +62,7 @@ input:focus,select:focus{outline:none;border-color:var(--g2)}
  <label class="chk"><input id="f_w" type="checkbox"> بيتباع بالكيلو (مش بالقطعة)</label>
  <label>سعر القطاعي (للقطعة أو للكيلو) بالجنيه</label><input id="f_retail" type="number" inputmode="decimal" step="0.01" min="0">
  <label>سعر الجملة (للكرتونة أو الشيكارة كلها) بالجنيه</label><input id="f_carton" type="number" inputmode="decimal" step="0.01" min="0">
+ <label>ملاحظة تظهر للزبون (اختياري)، مثال: عرض لحد آخر الشهر</label><input id="f_note" maxlength="120" placeholder="اتركها فاضية لو مفيش ملاحظة">
  <label>صورة الصنف</label>
  <input id="f_photo" type="file" accept="image/*">
  <div class="hint">اضغط واختار "الكاميرا" عشان تصور، أو اختار صورة من المعرض.</div>
@@ -114,7 +115,7 @@ function fill(r){
  $("f_name").value=r?r.name:"";$("f_cat").value=r?r.category:"";
  $("f_unit").value=r?r.unit:"كرتونة";$("f_pieces").value=r?r.pieces:12;
  $("f_w").checked=r?r.by_weight:false;
- $("f_retail").value=r?r.retail:"";$("f_carton").value=r?r.carton:"";
+ $("f_retail").value=r?r.retail:"";$("f_carton").value=r?r.carton:"";$("f_note").value=r&&r.note?r.note:"";
  $("f_photo").value="";
  const pp=$("photoPrev");if(r&&r.photo){pp.src=r.photo;pp.style.display="block"}else{pp.style.display="none"}
  $("del").classList.toggle("hide",!r);msg("");show("form");scrollTo(0,0)}
@@ -149,7 +150,7 @@ $("save").onclick=async()=>{
    const{error:ue}=await sb.storage.from("photos").upload(path,newPhoto,{contentType:"image/jpeg"});
    if(ue)throw ue;
    photo=SB+"/storage/v1/object/public/photos/"+path}
-  const rec={name,category:cat,unit:$("f_unit").value,pieces,by_weight:$("f_w").checked,retail,carton,photo};
+  const rec={name,category:cat,unit:$("f_unit").value,pieces,by_weight:$("f_w").checked,retail,carton,photo,note:$("f_note").value.trim().slice(0,120)||null};
   const q=cur?sb.from("products").update(rec).eq("id",cur.id):sb.from("products").insert({...rec,sort:(rows.reduce((a,r)=>Math.max(a,r.sort),0)+1)});
   const{error}=await q;if(error)throw error;
   await loadRows();show("list");msg("تم الحفظ ✓ والتغيير ظهر في الموقع",true)
