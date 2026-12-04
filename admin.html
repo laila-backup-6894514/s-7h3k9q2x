@@ -1,10 +1,13 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net 'sha256-l456M5D0rkWgtytGNWWIQaITftsBgfnZhGylWzyrN0M=' 'sha256-DcjZtUyN++ZQufOYtjiwSOhdJr++7SR1S9ZCQTx0IDk='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://hywqqnpqnajyqxktzbog.supabase.co; connect-src https://hywqqnpqnajyqxktzbog.supabase.co; base-uri 'none'; form-action 'none'">
+<script>if(top!==self){document.documentElement.style.display="none";try{top.location=self.location}catch(e){}}</script>
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="theme-color" content="#0b3d2e">
 <title>إدارة أصناف السلطان</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous"></script>
 <style>
 :root{--g1:#0b3d2e;--g2:#12805c;--gold:#d9a441;--bg:#f3f1ea;--red:#c0392b}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -71,19 +74,22 @@ input:focus,select:focus{outline:none;border-color:var(--g2)}
 <script>
 const SB="https://hywqqnpqnajyqxktzbog.supabase.co",KEY="sb_publishable_E7qOJC9qD6IDzKxYRcwtVA_too8_2nA";
 const EMAIL="laylal6894514+shop@gmail.com";
-const sb=supabase.createClient(SB,KEY);
+const sb=supabase.createClient(SB,KEY,{auth:{persistSession:true,autoRefreshToken:true}});
+document.addEventListener("error",e=>{if(e.target&&e.target.tagName=="IMG"&&e.target.id!="photoPrev")e.target.remove()},true);
 const $=id=>document.getElementById(id);
 let rows=[],cur=null,newPhoto=null,busy=false;
 const f=n=>Number(n).toLocaleString("ar-EG");
 function msg(t,ok){$("msg").innerHTML=t?`<div class="msg ${ok?"ok":"er"}">${t}</div>`:"";if(t)scrollTo(0,0)}
 function show(w){["login","list","form"].forEach(x=>$(x).classList.toggle("hide",x!=w));$("out").classList.toggle("hide",w=="login")}
 async function boot(){const{data}=await sb.auth.getSession();if(data.session){await loadRows();show("list")}else show("login")}
+let fails=0,lockUntil=0;
 $("go").onclick=async()=>{
+ if(Date.now()<lockUntil)return msg("استنى شوية وجرّب تاني");
  const pw=$("pw").value;if(!pw)return msg("اكتب كلمة السر");
  $("go").disabled=true;msg("");
  const{error}=await sb.auth.signInWithPassword({email:EMAIL,password:pw});
  $("go").disabled=false;
- if(error)return msg("كلمة السر غلط. جرّب تاني.");
+ if(error){fails++;if(fails>=5){lockUntil=Date.now()+60000*Math.min(30,fails-4);}return msg(error.status==429?"محاولات كتير. استنى شوية وجرّب تاني.":"كلمة السر غلط. جرّب تاني.")}fails=0;
  $("pw").value="";await loadRows();show("list")};
 $("pw").onkeydown=e=>{if(e.key=="Enter")$("go").click()};
 $("out").onclick=async()=>{await sb.auth.signOut();msg("");show("login")};
@@ -91,11 +97,11 @@ async function loadRows(){
  const{data,error}=await sb.from("products").select("*").order("sort").order("id");
  if(error)return msg("حصلت مشكلة في تحميل الأصناف");
  rows=data;drawList();
- $("cats").innerHTML=[...new Set(rows.map(r=>r.category))].map(c=>`<option value="${c}">`).join("")}
+ $("cats").innerHTML=[...new Set(rows.map(r=>r.category))].map(c=>`<option value="${esc(c)}">`).join("")}
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 function drawList(){
  const q=$("q").value.trim();
- $("items").innerHTML=rows.filter(r=>r.name.includes(q)).map(r=>`<div class="card"><div class="p"><div class="th">${r.photo?`<img src="${esc(r.photo)}" onerror="this.remove()">`:""}${esc(r.name.trim()[0]||"")}</div><div class="pi"><b>${esc(r.name)}</b><span>${esc(r.category)} - قطاعي ${f(r.retail)} ج - جملة ${f(r.carton)} ج</span></div><button class="ed" onclick="edit(${r.id})">تعديل</button></div></div>`).join("")||'<div class="card">مفيش أصناف</div>'}
+ $("items").innerHTML=rows.filter(r=>r.name.includes(q)).map(r=>`<div class="card"><div class="p"><div class="th">${r.photo?`<img src="${esc(r.photo)}">`:""}${esc(r.name.trim()[0]||"")}</div><div class="pi"><b>${esc(r.name)}</b><span>${esc(r.category)} - قطاعي ${f(r.retail)} ج - جملة ${f(r.carton)} ج</span></div><button class="ed" data-id="${Number(r.id)}">تعديل</button></div></div>`).join("")||'<div class="card">مفيش أصناف</div>'}
 $("q").oninput=drawList;
 function fill(r){
  cur=r;newPhoto=null;
@@ -108,6 +114,7 @@ function fill(r){
  const pp=$("photoPrev");if(r&&r.photo){pp.src=r.photo;pp.style.display="block"}else{pp.style.display="none"}
  $("del").classList.toggle("hide",!r);msg("");show("form");scrollTo(0,0)}
 window.edit=id=>fill(rows.find(r=>r.id==id));
+$("items").addEventListener("click",e=>{const b=e.target.closest("button[data-id]");if(b)edit(+b.dataset.id)});
 $("new").onclick=()=>fill(null);
 $("cancel").onclick=()=>{msg("");show("list")};
 function resize(file){return new Promise((res,rej)=>{
