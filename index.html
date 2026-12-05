@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-l456M5D0rkWgtytGNWWIQaITftsBgfnZhGylWzyrN0M=' 'sha256-v+EPEZomifImQzVYpoHQRrGvNy5pazINxjXedclXZjk='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://hywqqnpqnajyqxktzbog.supabase.co; connect-src https://hywqqnpqnajyqxktzbog.supabase.co; base-uri 'none'; form-action 'none'; manifest-src 'self'; worker-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-l456M5D0rkWgtytGNWWIQaITftsBgfnZhGylWzyrN0M=' 'sha256-gUfqi2juDrNSWNbAkeoypBrnOrzkf66fiv02XGFBgtg='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://hywqqnpqnajyqxktzbog.supabase.co; connect-src https://hywqqnpqnajyqxktzbog.supabase.co; base-uri 'none'; form-action 'none'; manifest-src 'self'; worker-src 'self'">
 <script>if(top!==self){document.documentElement.style.display="none";try{top.location=self.location}catch(e){}}</script>
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -126,6 +126,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .sheet .err.on{display:block}
 .sheet .foot{position:sticky;bottom:0;z-index:5;background:#fff;margin:12px -16px 0;padding:8px 16px 6px;box-shadow:0 -10px 16px -12px rgba(0,0,0,.35)}
 .sheet .foot .go{margin-top:6px}
+.sheet .foot .note{margin:4px 0 0;font-size:12px;line-height:1.5;color:#5b6b62}
 .ln b.qv{font-size:14px;font-weight:800;color:var(--g1);white-space:nowrap}
 .qchips{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
 .qchips button{border:2px solid #d6ded9;background:#fff;color:var(--g1);border-radius:10px;padding:5px 7px;font-size:12px;font-weight:700;font-family:inherit;cursor:pointer;white-space:nowrap}
@@ -306,7 +307,7 @@ function openCart(){
  lab("ملاحظات (اختياري)");const nt=el("input");nt.maxLength=300;box.appendChild(nt);
  const hp=el("div","hpw");const hpi=el("input");hpi.tabIndex=-1;hpi.autocomplete="off";hp.appendChild(hpi);box.appendChild(hp);
  const foot=el("div","foot");const err=el("div","err");foot.appendChild(err);
- box.appendChild(el("div","note",DEL.mode=="area"?"الدفع عند الاستلام. التوصيل مجاني لو طلبك فيه صنف جملة.":"الدفع عند الاستلام. مصاريف التوصيل هنكلمك ونحددها بالتليفون بعد وصول الطلب."));
+ foot.appendChild(el("div","note",DEL.mode=="area"?"الدفع عند الاستلام. التوصيل مجاني لو طلبك فيه صنف جملة.":"الدفع عند الاستلام. مصاريف التوصيل هنكلمك ونحددها بالتليفون بعد وصول الطلب."));
  box.appendChild(foot);
  const go=el("button","go","تأكيد الطلب");go.type="button";foot.appendChild(go);
  const bk=el("button","back","رجوع للأصناف");bk.type="button";bk.onclick=close;foot.appendChild(bk);
