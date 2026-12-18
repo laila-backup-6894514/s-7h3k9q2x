@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net 'sha256-l456M5D0rkWgtytGNWWIQaITftsBgfnZhGylWzyrN0M=' 'sha256-e0WOufwBhCOdg+mmjybyBnmm5sQlXaJYl14nwIT84i0='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://hywqqnpqnajyqxktzbog.supabase.co; connect-src https://hywqqnpqnajyqxktzbog.supabase.co; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net 'sha256-l456M5D0rkWgtytGNWWIQaITftsBgfnZhGylWzyrN0M=' 'sha256-w98SAcp/EqGyhqshe8kQEVRf63Pj18L697yhCX/Azug='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://hywqqnpqnajyqxktzbog.supabase.co; connect-src https://hywqqnpqnajyqxktzbog.supabase.co; base-uri 'none'; form-action 'none'">
 <script>if(top!==self){document.documentElement.style.display="none";try{top.location=self.location}catch(e){}}</script>
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow,noarchive">
@@ -42,6 +42,44 @@ input:focus,select:focus{outline:none;border-color:var(--g2)}
 .o.done{opacity:.6}
 .o a.tel{color:var(--g2);font-weight:800;direction:ltr;unicode-bidi:embed}
 .hd a{color:#fff;font-size:14px;text-decoration:underline;margin-inline-start:10px}
+.orderbtn{display:block;width:100%;border:2px solid var(--g1);background:#fff;color:var(--g1);border-radius:14px;padding:15px;font-size:18px;font-weight:800;font-family:inherit;margin-top:10px}
+#sheet{position:fixed;inset:0;z-index:60;background:#fff;display:none;overflow:auto;-webkit-overflow-scrolling:touch}
+#sheet.on{display:block}
+.psbar{position:sticky;top:0;background:#fff;border-bottom:2px solid #e0e5e2;padding:10px 14px;display:flex;gap:10px;z-index:2}
+.psbar button{flex:1;border:0;border-radius:12px;padding:14px;font-family:inherit;font-size:17px;font-weight:800}
+.psbar .pr{background:var(--g1);color:#fff}
+.psbar .cl{background:#e7e4d9;color:#10231b}
+.ps{padding:14px 16px 40px;max-width:640px;margin:auto}
+.ps h2{margin:0 0 4px;font-size:23px}
+.ps .sub{color:#5d6e66;font-size:16px;margin-bottom:4px}
+.ps .who{border:2px solid #10231b;border-radius:12px;padding:10px 12px;margin:12px 0}
+.ps .who b{font-size:21px;display:block;margin-bottom:2px}
+.ps .who div{font-size:16px;line-height:1.65}
+.ps .who a.tel{color:var(--g2);font-weight:800;direction:ltr;unicode-bidi:embed}
+.ps .note{border:2px dashed #c0392b;color:#a1281c;border-radius:12px;padding:10px 12px;margin:12px 0;font-size:17px;font-weight:700;line-height:1.6}
+.ps table{width:100%;border-collapse:collapse;margin-top:14px}
+.ps th{text-align:right;font-size:14px;color:#5d6e66;border-bottom:2px solid #10231b;padding:6px 4px}
+.ps td{border-bottom:1px solid #cfd6d1;padding:12px 4px;vertical-align:middle}
+.ps td.n{width:30px;color:#5d6e66;font-size:16px}
+.ps td.ck{width:42px}
+.ps td.ck input{width:26px;height:26px;margin:0}
+.ps td.nm{font-size:19px;font-weight:700;line-height:1.4}
+.ps td.nm small{display:block;font-size:13px;font-weight:400;color:#5d6e66;margin-top:2px}
+.ps td.qt{font-size:20px;font-weight:800;white-space:nowrap;text-align:left}
+.ps .sum{margin-top:16px;font-size:17px}
+.ps .sum div{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dashed #cfd6d1}
+.ps .sum .tot{font-size:20px;font-weight:800;border-bottom:0}
+.ps .cnt{margin-top:14px;font-size:17px;font-weight:700}
+@media print{
+ body{background:#fff}
+ header,.wrap{display:none!important}
+ #sheet.on{display:block!important;position:static;overflow:visible}
+ .psbar{display:none!important}
+ .ps{max-width:none;padding:0}
+ .ps td{padding:10px 4px}
+ .ps tr{page-break-inside:avoid}
+ @page{margin:12mm}
+}
 </style></head><body>
 <header><h1>طلبات السلطان</h1><div><button id="rf" class="hide">تحديث</button> <button id="out" class="hide">خروج</button></div></header>
 <div class="wrap">
@@ -108,7 +146,55 @@ function draw(){
    const{error}=await sb.from("orders").update({status:ns,done_at:ns=="done"?new Date().toISOString():null}).eq("id",r.id);
    if(error){b.disabled=false;return msg("مش قادر يحدّث الطلب، جرّب تاني")}
    await load()};
-  c.appendChild(b);box.appendChild(c)})}
+  c.appendChild(b);
+  const sb=mk("button","orderbtn","🧾 ورقة الطلب");sb.type="button";sb.onclick=()=>openSheet(r);c.appendChild(sb);
+  box.appendChild(c)})}
+function openSheet(r){
+ let sh=document.getElementById("sheet");
+ if(!sh){sh=document.createElement("div");sh.id="sheet";document.body.appendChild(sh)}
+ sh.replaceChildren();
+ const bar=mk("div","psbar");
+ const pr=mk("button","pr","🖨 طباعة");pr.type="button";pr.onclick=()=>window.print();
+ const cl=mk("button","cl","إغلاق");cl.type="button";cl.onclick=()=>{sh.classList.remove("on");sh.replaceChildren()};
+ bar.appendChild(pr);bar.appendChild(cl);sh.appendChild(bar);
+ const box=mk("div","ps");
+ box.appendChild(mk("h2",null,"ورقة تجهيز الطلب"));
+ box.appendChild(mk("div","sub","طلب رقم "+Number(r.order_no).toLocaleString("ar-EG",{useGrouping:false})));
+ box.appendChild(mk("div","sub",new Date(r.created_at).toLocaleString("ar-EG",{dateStyle:"full",timeStyle:"short"})));
+ const who=mk("div","who");
+ who.appendChild(mk("b",null,String(r.customer_name)));
+ const pl=mk("div",null,"تليفون: ");
+ const pa=mk("a","tel",String(r.phone));if(/^[0-9]+$/.test(String(r.phone)))pa.href="tel:"+r.phone;
+ pl.appendChild(pa);who.appendChild(pl);
+ who.appendChild(mk("div",null,(r.area?String(r.area)+" - ":"")+String(r.address)));
+ box.appendChild(who);
+ if(r.notes)box.appendChild(mk("div","note","ملاحظات: "+String(r.notes)));
+ const items=Array.isArray(r.items)?r.items:[];
+ const t=mk("table");
+ const th=mk("thead"),thr=mk("tr");
+ ["✓","#","الصنف","الكمية"].forEach((h,k)=>{const c=mk("th",k==3?"qt":k==0?"ck":k==1?"n":null,h);thr.appendChild(c)});
+ th.appendChild(thr);t.appendChild(th);
+ const tbody=mk("tbody");
+ items.forEach((i,k)=>{
+  const tr=mk("tr");
+  const c1=mk("td","ck");const cb=document.createElement("input");cb.type="checkbox";c1.appendChild(cb);tr.appendChild(c1);
+  tr.appendChild(mk("td","n",String(k+1)));
+  const nm=mk("td","nm",String(i.name));
+  nm.appendChild(mk("small",null,(i.type=="w"?"جملة":"قطاعي")+(i.unit?" / "+String(i.unit):"")));
+  tr.appendChild(nm);
+  tr.appendChild(mk("td","qt",i.qty_text?String(i.qty_text):f(i.qty)+" "+String(i.unit||"")));
+  tbody.appendChild(tr)});
+ t.appendChild(tbody);box.appendChild(t);
+ const sum=mk("div","sum");
+ const line=(l,v,tot)=>{const d=mk("div",tot?"tot":null);d.appendChild(mk("span",null,l));d.appendChild(mk("span",null,v));sum.appendChild(d)};
+ line("المنتجات",money(r.subtotal));
+ line("التوصيل",r.fee_mode=="area"?(Number(r.delivery_fee)==0?"مجاني":money(r.delivery_fee)):"يتحدد بالتليفون");
+ line("الإجمالي",money(r.total)+(r.fee_mode=="area"?"":" + التوصيل"),true);
+ box.appendChild(sum);
+ box.appendChild(mk("div","cnt","عدد الأصناف: "+f(items.length)));
+ sh.appendChild(box);
+ sh.classList.add("on");sh.scrollTop=0;
+}
 $("tb").onclick=e=>{const b=e.target.closest("button[data-s]");if(!b)return;st=b.dataset.s;document.querySelectorAll("#tb button").forEach(x=>x.classList.toggle("on",x==b));draw()};
 sb.auth.onAuthStateChange(ev=>{if(ev=="SIGNED_OUT")show("login")});
 boot();

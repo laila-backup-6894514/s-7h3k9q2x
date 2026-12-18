@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-l456M5D0rkWgtytGNWWIQaITftsBgfnZhGylWzyrN0M=' 'sha256-gUfqi2juDrNSWNbAkeoypBrnOrzkf66fiv02XGFBgtg='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://hywqqnpqnajyqxktzbog.supabase.co; connect-src https://hywqqnpqnajyqxktzbog.supabase.co; base-uri 'none'; form-action 'none'; manifest-src 'self'; worker-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-l456M5D0rkWgtytGNWWIQaITftsBgfnZhGylWzyrN0M=' 'sha256-V6j1hFC2lAU+iL44Vd2JLA7xpGI5QpaVCBU7EBXFa+U='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://hywqqnpqnajyqxktzbog.supabase.co; connect-src https://hywqqnpqnajyqxktzbog.supabase.co; base-uri 'none'; form-action 'none'; manifest-src 'self'; worker-src 'self'">
 <script>if(top!==self){document.documentElement.style.display="none";try{top.location=self.location}catch(e){}}</script>
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -97,6 +97,9 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .adds button{flex:1;border:0;border-radius:11px;padding:9px 6px;font-family:inherit;font-size:13.5px;font-weight:800;cursor:pointer;background:var(--g2);color:#fff}
 .adds button.w{background:var(--gold2);color:#7a4f00;border:1px solid #e8d49a}
 .adds button.in{outline:2px solid var(--gold)}
+.adds a.sh{flex:none;width:48px;display:grid;place-items:center;border-radius:11px;background:#25d366;color:#fff;text-decoration:none;box-shadow:0 1px 4px #00000026}
+.adds a.sh svg{width:23px;height:23px;display:block}
+.adds a.sh:active{transform:scale(.96)}
 .cartbar{position:fixed;bottom:calc(76px + env(safe-area-inset-bottom));left:16px;right:16px;z-index:21;display:none;align-items:center;justify-content:space-between;gap:10px;background:var(--g1);color:#fff;border:0;border-radius:16px;padding:13px 16px;font-family:inherit;font-size:16px;font-weight:800;box-shadow:0 8px 24px #0000004d;cursor:pointer}
 .cartbar.on{display:flex}
 .cartbar span{color:var(--gold)}
@@ -193,6 +196,15 @@ const pal=["#e3f1fb","#fdf0d9","#efe8fb","#e4f5e6","#fde6e6","#e9eefb"];const co
 let cats=["الكل"],cat="الكل",mode="both";
 const f=n=>Number(n).toLocaleString("ar-EG");
 const listEl=document.getElementById("list"),countEl=document.getElementById("count"),tabsEl=document.getElementById("tabs");
+const SITE="https://is.gd/alsultan_shop";
+function shareText(i){
+ const per=i[8]?"للكيلو":"للقطعة";
+ let t="السلطان للمنظفات والبقالة\n"+i[2]+"\n";
+ if(i[5]>0)t+="قطاعي: "+f(i[5])+" ج "+per+"\n";
+ if(i[6]>0){const u=i[4]>1?Math.round(i[6]/i[4]):0;t+="جملة ("+i[3]+"): "+f(i[6])+" ج"+(u?"، القطعة "+f(u)+" ج":"")+"\n"}
+ return t+"اطلبه من هنا: "+SITE;
+}
+const WAICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg>';
 function draw(){
  const q=document.getElementById("q").value.trim();
  const r=items.filter(i=>(cat=="الكل"||i[0]==cat)&&match(i[9],q));
@@ -206,7 +218,7 @@ function draw(){
   return `<div class="item"><div class="ico" style="--c:${colors[i[0]]}">${i[7]?`<img src="${esc(i[7])}" alt="${esc(i[2])}" loading="lazy" decoding="async">`:""}<span>${esc(i[2].trim()[0]||"")}</span></div><div class="inf"><h3>${esc(i[2])} <span class="badge">${esc(i[0])}</span></h3><small>${esc(i[3])} فيها ${cnt}</small>${i[10]?`<div class="nt">${esc(i[10])}</div>`:""}<div class="pr">`+
   (mode!="w"?`<div class="p"><span>قطاعي ${per}</span><span class="v"><b>${f(i[5])}</b> <u>ج</u></span></div>`:"")+
   (mode!="r"?`<div class="p w"><span>جملة (${esc(i[3])})</span><span class="v"><b>${f(i[6])}</b> <u>ج</u></span>${unit?`<span class="pp">القطعة = ${f(unit)} ج</span>`:""}</div>`:"")+
-  `</div><div class="adds">${mode!="w"&&i[5]>0?`<button type="button" data-add="${esc(i[11])}|r">+ أضف قطاعي</button>`:""}${mode!="r"&&i[6]>0?`<button type="button" class="w" data-add="${esc(i[11])}|w">+ أضف جملة</button>`:""}</div>${mode=="both"&&save>0?`<div class="sv">توفير ${f(save)} ج (${f(pc)}٪) لو خدت الكرتونة</div>`:""}</div></div>`}).join(""):'<div class="none"><b>⌕</b>مفيش صنف بالاسم ده<br>اسأل علينا واتساب</div>';
+  `</div><div class="adds">${mode!="w"&&i[5]>0?`<button type="button" data-add="${esc(i[11])}|r">+ أضف قطاعي</button>`:""}${mode!="r"&&i[6]>0?`<button type="button" class="w" data-add="${esc(i[11])}|w">+ أضف جملة</button>`:""}<a class="sh" rel="noopener noreferrer" target="_blank" href="https://wa.me/?text=${esc(encodeURIComponent(shareText(i)))}" aria-label="شارك ${esc(i[2])} على واتساب" title="شارك على واتساب">${WAICON}</a></div>${mode=="both"&&save>0?`<div class="sv">توفير ${f(save)} ج (${f(pc)}٪) لو خدت الكرتونة</div>`:""}</div></div>`}).join(""):'<div class="none"><b>⌕</b>مفيش صنف بالاسم ده<br>اسأل علينا واتساب</div>';
  tabsEl.querySelectorAll("button").forEach(b=>b.classList.toggle("on",cats[+b.dataset.k]==cat));
 }
 function buildTabs(){
