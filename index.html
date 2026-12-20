@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-l456M5D0rkWgtytGNWWIQaITftsBgfnZhGylWzyrN0M=' 'sha256-bBXVbUAcuessak/md3Lhs8AFz/ciBOSBY+ne/MP5p7A='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://hywqqnpqnajyqxktzbog.supabase.co; connect-src https://hywqqnpqnajyqxktzbog.supabase.co; base-uri 'none'; form-action 'none'; manifest-src 'self'; worker-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-l456M5D0rkWgtytGNWWIQaITftsBgfnZhGylWzyrN0M=' 'sha256-8slGHXplst4fDAgr2QiyJkmL5+fmTJX0e5b1iBsDGmA='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://hywqqnpqnajyqxktzbog.supabase.co; connect-src https://hywqqnpqnajyqxktzbog.supabase.co; base-uri 'none'; form-action 'none'; manifest-src 'self'; worker-src 'self'">
 <script>if(top!==self){document.documentElement.style.display="none";try{top.location=self.location}catch(e){}}</script>
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -97,9 +97,9 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .adds button{flex:1;border:0;border-radius:11px;padding:9px 6px;font-family:inherit;font-size:13.5px;font-weight:800;cursor:pointer;background:var(--g2);color:#fff}
 .adds button.w{background:var(--gold2);color:#7a4f00;border:1px solid #e8d49a}
 .adds button.in{outline:2px solid var(--gold)}
-.adds a.sh{flex:none;width:48px;display:grid;place-items:center;border-radius:11px;background:#25d366;color:#fff;text-decoration:none;box-shadow:0 1px 4px #00000026}
-.adds a.sh svg{width:23px;height:23px;display:block}
-.adds a.sh:active{transform:scale(.96)}
+.adds button.sh{flex:none;min-width:82px;display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:9px 8px;border:0;border-radius:11px;background:var(--g2);color:#fff;box-shadow:0 1px 4px #00000026;font-family:inherit;font-size:12px;font-weight:800;cursor:pointer}
+.adds button.sh svg{width:16px;height:16px;display:block;flex:none}
+.adds button.sh:active{transform:scale(.96)}
 .cartbar{position:fixed;bottom:calc(76px + env(safe-area-inset-bottom));left:16px;right:16px;z-index:21;display:none;align-items:center;justify-content:space-between;gap:10px;background:var(--g1);color:#fff;border:0;border-radius:16px;padding:13px 16px;font-family:inherit;font-size:16px;font-weight:800;box-shadow:0 8px 24px #0000004d;cursor:pointer}
 .cartbar.on{display:flex}
 .cartbar span{color:var(--gold)}
@@ -165,6 +165,13 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .item.is-target{border:2px solid var(--gold);box-shadow:0 8px 24px #d9a44145;scroll-margin-top:250px}
 .target-label{display:block;color:#7a4f00;font-size:12px;font-weight:800;margin-bottom:2px}
 .product-name-link{color:inherit;text-decoration:none}
+
+.share-menu{position:fixed;display:none;z-index:120;min-width:190px;max-width:calc(100vw - 24px);padding:8px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 28px #0003}
+.share-menu.on{display:grid;gap:4px}
+.share-menu a,.share-menu button{display:block;width:100%;border:0;border-radius:9px;padding:10px 12px;background:#fff;color:var(--ink);text-align:right;text-decoration:none;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.share-menu a:active,.share-menu button:active{background:#f1f7f3}
+.share-toast{display:none;position:fixed;z-index:125;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);padding:11px 16px;border-radius:12px;background:#102b21;color:#fff;font-size:14px;font-weight:700;box-shadow:0 6px 20px #0003}
+.share-toast.on{display:block}
 </style></head><body>
 <section class="hero">
  <div class="logo"><div class="mark"><img src="icon.svg?v=3" alt="السلطان" width="56" height="56"></div><div><h1>السلطان</h1><small>للمنظفات والبقالة</small></div></div>
@@ -236,14 +243,15 @@ function productPageURL(i){
  u.searchParams.set("p",String(i[11]));
  return u.href;
 }
-function shareText(i){
+function shareMessage(i){
  const per=i[8]?"للكيلو":"للقطعة";
  let t="السلطان للمنظفات والبقالة\n"+i[2]+"\n";
  if(i[5]>0)t+="قطاعي: "+f(i[5])+" ج "+per+"\n";
  if(i[6]>0){const u=i[4]>1?Math.round(i[6]/i[4]):0;t+="جملة ("+i[3]+"): "+f(i[6])+" ج"+(u?"، القطعة "+f(u)+" ج":"")+"\n"}
- return t+"شوف الصنف واطلبه من هنا: "+productPageURL(i);
+ return t.trim();
 }
-const WAICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg>';
+function shareText(i){return shareMessage(i)+"\nشوف الصنف واطلبه من هنا: "+productPageURL(i);}
+const SHAREICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18 8a3 3 0 1 0-2.83-4L8.91 7.1a3 3 0 1 0 0 5.8l6.26 3.1a3 3 0 1 0 .9-1.8l-6.26-3.1a3 3 0 0 0 0-2.2l6.26-3.1A3 3 0 0 0 18 8z"/></svg>';
 function draw(){
  const q=document.getElementById("q").value.trim();
  const r=items.filter(i=>(cat=="الكل"||i[0]==cat)&&match(i[9],q));
@@ -258,12 +266,67 @@ function draw(){
   return `<div class="item${isTarget?" is-target":""}" data-product-id="${esc(i[11])}"><div class="ico" style="--c:${colors[i[0]]}">${i[7]?`<img src="${esc(i[7])}" alt="${esc(i[2])}" loading="lazy" decoding="async">`:""}<span>${esc(i[2].trim()[0]||"")}</span></div><div class="inf"><h3>${isTarget?'<small class="target-label">الصنف اللي جاي عشانه</small>':""}<a class="product-name-link" href="${esc(productPageURL(i))}">${esc(i[2])}</a> <span class="badge">${esc(i[0])}</span></h3><small>${esc(i[3])} فيها ${cnt}</small>${i[10]?`<div class="nt">${esc(i[10])}</div>`:""}<div class="pr">`+
   (mode!="w"?`<div class="p"><span>قطاعي ${per}</span><span class="v"><b>${f(i[5])}</b> <u>ج</u></span></div>`:"")+
   (mode!="r"?`<div class="p w"><span>جملة (${esc(i[3])})</span><span class="v"><b>${f(i[6])}</b> <u>ج</u></span>${unit?`<span class="pp">القطعة = ${f(unit)} ج</span>`:""}</div>`:"")+
-  `</div><div class="adds">${mode!="w"&&i[5]>0?`<button type="button" data-add="${esc(i[11])}|r">+ أضف قطاعي</button>`:""}${mode!="r"&&i[6]>0?`<button type="button" class="w" data-add="${esc(i[11])}|w">+ أضف جملة</button>`:""}<a class="sh" rel="noopener noreferrer" target="_blank" href="https://wa.me/?text=${esc(encodeURIComponent(shareText(i)))}" aria-label="شارك ${esc(i[2])} على واتساب" title="شارك على واتساب">${WAICON}</a></div>${mode=="both"&&save>0?`<div class="sv">توفير ${f(save)} ج (${f(pc)}٪) لو خدت الكرتونة</div>`:""}</div></div>`}).join(""):'<div class="none"><b>⌕</b>مفيش صنف بالاسم ده<br>اسأل علينا واتساب</div>';
+  `</div><div class="adds">${mode!="w"&&i[5]>0?`<button type="button" data-add="${esc(i[11])}|r">+ أضف قطاعي</button>`:""}${mode!="r"&&i[6]>0?`<button type="button" class="w" data-add="${esc(i[11])}|w">+ أضف جملة</button>`:""}<button class="sh" type="button" data-share-id="${esc(i[11])}" aria-label="مشاركة ${esc(i[2])}" title="مشاركة الصنف">${SHAREICON}<span>مشاركة</span></button></div>${mode=="both"&&save>0?`<div class="sv">توفير ${f(save)} ج (${f(pc)}٪) لو خدت الكرتونة</div>`:""}</div></div>`}).join(""):'<div class="none"><b>⌕</b>مفيش صنف بالاسم ده<br>اسأل علينا واتساب</div>';
  tabsEl.querySelectorAll("button").forEach(b=>b.classList.toggle("on",cats[+b.dataset.k]==cat));
 }
 function buildTabs(){
  tabsEl.innerHTML=cats.map((c,k)=>`<button data-k="${k}" class="${c==cat?"on":""}">${esc(c)}</button>`).join("");
 }
+const shareMenu=document.createElement("div");
+shareMenu.className="share-menu";
+shareMenu.setAttribute("role","menu");
+shareMenu.setAttribute("aria-label","اختار طريقة المشاركة");
+document.body.appendChild(shareMenu);
+const shareToast=document.createElement("div");
+shareToast.className="share-toast";
+shareToast.setAttribute("role","status");
+shareToast.setAttribute("aria-live","polite");
+document.body.appendChild(shareToast);
+let shareToastTimer=0;
+function closeShareMenu(){shareMenu.classList.remove("on");}
+function showShareToast(text){
+ shareToast.textContent=text;shareToast.classList.add("on");
+ clearTimeout(shareToastTimer);shareToastTimer=setTimeout(()=>shareToast.classList.remove("on"),1800);
+}
+function addShareMenuLink(label,url){
+ const a=document.createElement("a");a.textContent=label;a.href=url;a.target="_blank";a.rel="noopener noreferrer";a.setAttribute("role","menuitem");
+ a.addEventListener("click",closeShareMenu);shareMenu.appendChild(a);
+}
+async function copyProductURL(url){
+ let copied=false;
+ try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(url);copied=true}}catch(e){}
+ if(!copied){
+  const t=document.createElement("textarea");t.value=url;t.setAttribute("readonly","");t.style.position="fixed";t.style.opacity="0";document.body.appendChild(t);t.select();
+  try{copied=document.execCommand("copy")}catch(e){}t.remove();
+ }
+ closeShareMenu();showShareToast(copied?"تم نسخ رابط الصنف":"تعذر نسخ الرابط");
+}
+function openShareMenu(button,i){
+ const url=productPageURL(i),message=shareMessage(i);
+ shareMenu.replaceChildren();
+ addShareMenuLink("واتساب","https://wa.me/?text="+encodeURIComponent(shareText(i)));
+ addShareMenuLink("تيليجرام","https://t.me/share/url?url="+encodeURIComponent(url)+"&text="+encodeURIComponent(message));
+ addShareMenuLink("فيسبوك","https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(url));
+ const copy=document.createElement("button");copy.type="button";copy.textContent="نسخ الرابط";copy.setAttribute("role","menuitem");copy.addEventListener("click",()=>copyProductURL(url));shareMenu.appendChild(copy);
+ shareMenu.classList.add("on");
+ const rect=button.getBoundingClientRect(),box=shareMenu.getBoundingClientRect();
+ const left=Math.max(12,Math.min(window.innerWidth-box.width-12,rect.right-box.width));
+ let top=rect.bottom+6;if(top+box.height>window.innerHeight)top=Math.max(12,rect.top-box.height-6);
+ shareMenu.style.left=left+"px";shareMenu.style.top=top+"px";
+}
+listEl.addEventListener("click",async e=>{
+ const button=e.target.closest("button.sh[data-share-id]");if(!button)return;
+ const i=items.find(item=>String(item[11])===String(button.dataset.shareId));if(!i)return;
+ closeShareMenu();
+ const payload={title:i[2],text:shareMessage(i),url:productPageURL(i)};
+ if(typeof navigator.share==="function"){
+  try{if(!navigator.canShare||navigator.canShare(payload)){await navigator.share(payload);return}}catch(error){if(error&&error.name==="AbortError")return;}
+ }
+ openShareMenu(button,i);
+});
+document.addEventListener("click",e=>{if(!shareMenu.contains(e.target)&&!(e.target.closest&&e.target.closest("button.sh")))closeShareMenu();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeShareMenu();});
+window.addEventListener("scroll",closeShareMenu,{passive:true});
 let tid=0;
 document.querySelectorAll("#mode button").forEach(b=>b.onclick=()=>{mode=b.dataset.m;document.querySelectorAll("#mode button").forEach(x=>x.classList.toggle("on",x==b));draw()});
 tabsEl.addEventListener("click",e=>{const b=e.target.closest("button[data-k]");if(b){cat=cats[+b.dataset.k];draw()}});
