@@ -229,7 +229,7 @@ function showLinkedProduct(){
  draw();
  requestAnimationFrame(()=>requestAnimationFrame(()=>{
   const card=[...listEl.querySelectorAll(".item")].find(el=>el.dataset.productId===targetProductId);
-  if(card)card.scrollIntoView({block:"center"});
+  if(card)card.scrollIntoView({block:"start"});
  }));
 }
 const SITE="https://is.gd/alsultan_shop";
