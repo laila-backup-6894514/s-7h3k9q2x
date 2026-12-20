@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-l456M5D0rkWgtytGNWWIQaITftsBgfnZhGylWzyrN0M=' 'sha256-SdyQV34vRZW1y1eahawRLcawV67UgRv9lMJBUC3H7mc='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://hywqqnpqnajyqxktzbog.supabase.co; connect-src https://hywqqnpqnajyqxktzbog.supabase.co; base-uri 'none'; form-action 'none'; manifest-src 'self'; worker-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-l456M5D0rkWgtytGNWWIQaITftsBgfnZhGylWzyrN0M=' 'sha256-sNiEvOw5xe+LyUggmr2cl7IBbxY03Hsayx8W1UHadsA='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://hywqqnpqnajyqxktzbog.supabase.co; connect-src https://hywqqnpqnajyqxktzbog.supabase.co; base-uri 'none'; form-action 'none'; manifest-src 'self'; worker-src 'self'">
 <script>if(top!==self){document.documentElement.style.display="none";try{top.location=self.location}catch(e){}}</script>
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -458,5 +458,9 @@ function showDone(j,body){
  d.appendChild(el("p",null,"هنتصل بيك على "+body.phone+" لتأكيد الطلب. احتفظ برقم الطلب."));
  const b=el("button","back","رجوع للأصناف");b.onclick=close;d.appendChild(b);sheet.classList.add("on")}
 
-if("serviceWorker"in navigator)addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})});
+if("serviceWorker"in navigator)addEventListener("load",()=>{
+ const sw=navigator.serviceWorker;
+ if(sw.controller){let reloaded=false;sw.addEventListener("controllerchange",()=>{if(reloaded)return;reloaded=true;location.reload()})}
+ sw.register("sw.js").catch(()=>{});
+});
 </script></body></html>
