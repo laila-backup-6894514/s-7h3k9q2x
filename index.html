@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-l456M5D0rkWgtytGNWWIQaITftsBgfnZhGylWzyrN0M=' 'sha256-LWyEiB5e49xyCj5YzGPYzQ3PdevVsl4ETrGe5r76qSc='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://hywqqnpqnajyqxktzbog.supabase.co; connect-src https://hywqqnpqnajyqxktzbog.supabase.co; base-uri 'none'; form-action 'none'; manifest-src 'self'; worker-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-l456M5D0rkWgtytGNWWIQaITftsBgfnZhGylWzyrN0M=' 'sha256-bBXVbUAcuessak/md3Lhs8AFz/ciBOSBY+ne/MP5p7A='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://hywqqnpqnajyqxktzbog.supabase.co; connect-src https://hywqqnpqnajyqxktzbog.supabase.co; base-uri 'none'; form-action 'none'; manifest-src 'self'; worker-src 'self'">
 <script>if(top!==self){document.documentElement.style.display="none";try{top.location=self.location}catch(e){}}</script>
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -227,10 +227,8 @@ function showLinkedProduct(){
  targetProductId=String(product[11]);cat="الكل";mode="both";
  document.getElementById("q").value="";
  draw();
- requestAnimationFrame(()=>requestAnimationFrame(()=>{
-  const card=[...listEl.querySelectorAll(".item")].find(el=>el.dataset.productId===targetProductId);
-  if(card)card.scrollIntoView({block:"start"});
- }));
+ const card=[...listEl.querySelectorAll(".item")].find(el=>el.dataset.productId===targetProductId);
+ if(card)card.scrollIntoView({block:"start"});
 }
 const SITE="https://is.gd/alsultan_shop";
 function productPageURL(i){
