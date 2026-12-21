@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net 'sha256-l456M5D0rkWgtytGNWWIQaITftsBgfnZhGylWzyrN0M=' 'sha256-kA6c0Xd5B1ThFjdKwak3HXuRUis5yARPa575pLQBhRI='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://hywqqnpqnajyqxktzbog.supabase.co; connect-src https://hywqqnpqnajyqxktzbog.supabase.co; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net 'sha256-l456M5D0rkWgtytGNWWIQaITftsBgfnZhGylWzyrN0M=' 'sha256-dn9eRx6R4xX87Y/+CFhjcrqTP6HHuLpk4NFW3rjqwQg='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://hywqqnpqnajyqxktzbog.supabase.co https://sultan-api.laila-dawry.workers.dev; connect-src https://hywqqnpqnajyqxktzbog.supabase.co https://sultan-api.laila-dawry.workers.dev; base-uri 'none'; form-action 'none'">
 <script>if(top!==self){document.documentElement.style.display="none";try{top.location=self.location}catch(e){}}</script>
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow,noarchive">
@@ -79,6 +79,9 @@ const tokVars=t=>{t=t.replace(/^ال(?=.{2})/,"");t=SYN[t]||t;const v=new Set([t
 const hay=(a,b)=>norm(a+" "+b);
 const match=(h,q)=>{const ws=h.split(/\s+/).map(w=>w.replace(/^ال(?=.{2})/,""));const ts=norm(q).split(/\s+/).filter(Boolean);return ts.every(t=>tokVars(t).some(v=>ws.some(w=>w.startsWith(v))))};
 const SB="https://hywqqnpqnajyqxktzbog.supabase.co",KEY="sb_publishable_E7qOJC9qD6IDzKxYRcwtVA_too8_2nA";
+const API="https://sultan-api.laila-dawry.workers.dev";
+/* بعد أي تعديل نفضّي كاش الموقع فورًا عشان السعر الجديد يظهر على طول */
+const purgeCache=async()=>{try{await fetch(API+"/purge",{method:"POST",cache:"no-store"})}catch(e){}};
 const EMAIL="laylal6894514+shop@gmail.com";
 const sb=supabase.createClient(SB,KEY,{auth:{persistSession:true,autoRefreshToken:true}});
 document.addEventListener("error",e=>{if(e.target&&e.target.tagName=="IMG"&&e.target.id!="photoPrev")e.target.remove()},true);
@@ -153,6 +156,7 @@ $("save").onclick=async()=>{
   const rec={name,category:cat,unit:$("f_unit").value,pieces,by_weight:$("f_w").checked,retail,carton,photo,note:$("f_note").value.trim().slice(0,120)||null};
   const q=cur?sb.from("products").update(rec).eq("id",cur.id):sb.from("products").insert({...rec,sort:(rows.reduce((a,r)=>Math.max(a,r.sort),0)+1)});
   const{error}=await q;if(error)throw error;
+  await purgeCache();
   await loadRows();show("list");msg("تم الحفظ ✓ والتغيير ظهر في الموقع",true)
  }catch(e){msg("مش قادر يحفظ. اتأكد إن النت شغال وجرّب تاني.")}
  busy=false;$("save").disabled=false;$("save").textContent="حفظ"};
@@ -160,6 +164,7 @@ $("del").onclick=async()=>{
  if(!cur||!confirm("متأكد إنك عايز تمسح "+cur.name+"؟"))return;
  const{error}=await sb.from("products").delete().eq("id",cur.id);
  if(error)return msg("مش قادر يمسح، جرّب تاني");
+ await purgeCache();
  await loadRows();show("list");msg("تم مسح الصنف",true)};
 sb.auth.onAuthStateChange((ev)=>{if(ev=="SIGNED_OUT")show("login")});
 boot();

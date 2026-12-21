@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src https://sultan-api.laila-dawry.workers.dev; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#0b3d2e">
+<title>عدّاد استهلاك موقع السلطان</title>
+<style>
+:root{--g1:#0b3d2e;--g2:#12805c;--gold:#d9a441;--bg:#f3f1ea;--ink:#10231b;--red:#c0392b}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;padding:16px 14px 40px}
+header{background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;border-radius:18px;padding:18px 16px;margin-bottom:14px}
+header h1{margin:0 0 4px;font-size:20px}
+header p{margin:0;opacity:.85;font-size:14px}
+.big{background:#fff;border-radius:18px;padding:18px 16px;margin-bottom:12px;box-shadow:0 2px 10px rgba(11,61,46,.07)}
+.big .num{font-size:44px;font-weight:800;line-height:1.1;color:var(--g1)}
+.big .lbl{font-size:14px;color:#5b6b64;margin-bottom:6px}
+.bar{height:14px;border-radius:9px;background:#e3e7e4;overflow:hidden;margin-top:12px}
+.bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--g2),var(--gold));transition:width .4s}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.card{background:#fff;border-radius:14px;padding:12px 13px;box-shadow:0 2px 10px rgba(11,61,46,.06)}
+.card b{display:block;font-size:19px;margin-top:4px;color:var(--g1)}
+.card span{font-size:13px;color:#5b6b64}
+.chips{display:flex;gap:8px;margin:10px 0 0}
+.chip{flex:1;text-align:center;border-radius:12px;padding:9px 4px;font-size:13px;background:#e9ece9;color:#5b6b64;border:1px solid #dfe4e0}
+.chip.on{background:#fdecea;color:var(--red);border-color:#f3c1bb;font-weight:700}
+.note{background:#fff;border-radius:14px;padding:13px 14px;font-size:14px;line-height:1.75;color:#3c4a44;box-shadow:0 2px 10px rgba(11,61,46,.06)}
+.note h2{font-size:15px;margin:0 0 6px;color:var(--g1)}
+.note ul{margin:6px 18px 0 0;padding:0}
+footer{text-align:center;font-size:12px;color:#7b8a83;margin-top:14px}
+.err{color:var(--red);font-weight:700}
+@media(min-width:640px){body{max-width:620px;margin:0 auto}}
+</style>
+</head><body>
+<header>
+  <h1>عدّاد استهلاك موقع السلطان</h1>
+  <p id="month">—</p>
+</header>
+
+<div class="big">
+  <div class="lbl">الزيارات المستخدمة الشهر ده</div>
+  <div class="num" id="visits">—</div>
+  <div class="bar"><i id="bar"></i></div>
+  <div class="chips">
+    <div class="chip" id="c70">٧٠٪</div>
+    <div class="chip" id="c85">٨٥٪</div>
+    <div class="chip" id="c95">٩٥٪</div>
+  </div>
+</div>
+
+<div class="grid">
+  <div class="card"><span>نسبة الاستهلاك</span><b id="pct">—</b></div>
+  <div class="card"><span>الفاضل</span><b id="rem">—</b></div>
+  <div class="card"><span>السقف الشهري</span><b id="cap">—</b></div>
+  <div class="card"><span>مرات الرواح لسوبابيز</span><b id="sb">—</b></div>
+  <div class="card"><span>باندويدث مسحوب من سوبابيز</span><b id="bytes">—</b></div>
+  <div class="card"><span>تقدير اللي اتوفّر بالكاش</span><b id="saved">—</b></div>
+</div>
+
+<div class="note">
+  <h2>العدّاد ده بيحسب إيه؟</h2>
+  <ul>
+    <li><b>الزيارة</b> = فتح الصفحة الرئيسية للموقع مرة واحدة (مش كل ضغطة).</li>
+    <li><b>مرات الرواح لسوبابيز</b> = كل مرة الموقع يقرا فيها الأصناف من قاعدة البيانات. الكاش بيقللها لمرة واحدة كل ٥ دقايق بالكتير، وكل تعديل من صفحة الإدارة بينضّف الكاش فورًا.</li>
+    <li>فحوصات المراقبة الآلية مش محسوبة في عدّاد الزيارات.</li>
+    <li>السقف الشهري محسوب على حد سوبابيز المجاني (٥ جيجا في الشهر) بعد ما الصور والكتالوج بقوا بيتخدموا من كاش كلاودفلير.</li>
+  </ul>
+</div>
+
+<footer id="upd">—</footer>
+<script src="meter.js"></script>
+</body></html>

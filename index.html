@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-l456M5D0rkWgtytGNWWIQaITftsBgfnZhGylWzyrN0M=' 'sha256-sNiEvOw5xe+LyUggmr2cl7IBbxY03Hsayx8W1UHadsA='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://hywqqnpqnajyqxktzbog.supabase.co; connect-src https://hywqqnpqnajyqxktzbog.supabase.co; base-uri 'none'; form-action 'none'; manifest-src 'self'; worker-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-l456M5D0rkWgtytGNWWIQaITftsBgfnZhGylWzyrN0M=' 'sha256-L5B4DbNWmCvahgPoNE9nch3bb/4RLSIqi5oAuwAzZGA='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://hywqqnpqnajyqxktzbog.supabase.co https://sultan-api.laila-dawry.workers.dev; connect-src https://hywqqnpqnajyqxktzbog.supabase.co https://sultan-api.laila-dawry.workers.dev; base-uri 'none'; form-action 'none'; manifest-src 'self'; worker-src 'self'">
 <script>if(top!==self){document.documentElement.style.display="none";try{top.location=self.location}catch(e){}}</script>
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -218,10 +218,10 @@ const SYN={"\u0645\u062d\u0627\u0631\u0645":"مناديل","معكرونه":"م�
 const tokVars=t=>{t=t.replace(/^ال(?=.{2})/,"");t=SYN[t]||t;const v=new Set([t]);if(t[0]=="ا"&&t.length>2)v.add(t.slice(1));else v.add("ا"+t);return [...v]};
 const hay=(a,b)=>norm(a+" "+b);
 const match=(h,q)=>{const ws=h.split(/\s+/).map(w=>w.replace(/^ال(?=.{2})/,""));const ts=norm(q).split(/\s+/).filter(Boolean);return ts.every(t=>tokVars(t).some(v=>ws.some(w=>w.startsWith(v))))};
-const SB="https://hywqqnpqnajyqxktzbog.supabase.co",KEY="sb_publishable_E7qOJC9qD6IDzKxYRcwtVA_too8_2nA";
+const SB="https://hywqqnpqnajyqxktzbog.supabase.co",KEY="sb_publishable_E7qOJC9qD6IDzKxYRcwtVA_too8_2nA";const API="https://sultan-api.laila-dawry.workers.dev";
 let items=[];
 const esc=s=>String(s).replace(/[&<>"'`]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;","`":"&#96;"}[c]));
-const okPhoto=u=>/^https:\/\/hywqqnpqnajyqxktzbog\.supabase\.co\/storage\/v1\/object\/public\/photos\/[\w.-]+$/.test(u)||/^data:image\/(png|jpeg|webp|svg\+xml);base64,[A-Za-z0-9+\/=]+$/.test(u);
+const okPhoto=u=>/^https:\/\/(hywqqnpqnajyqxktzbog\.supabase\.co\/storage\/v1\/object\/public|sultan-api\.laila-dawry\.workers\.dev)\/photos\/[\w.-]+$/.test(u)||/^data:image\/(png|jpeg|webp|svg\+xml);base64,[A-Za-z0-9+\/=]+$/.test(u);
 document.addEventListener("error",e=>{if(e.target&&e.target.tagName=="IMG")e.target.remove()},true);
 
 const pal=["#e3f1fb","#fdf0d9","#efe8fb","#e4f5e6","#fde6e6","#e9eefb"];const colors=new Proxy({},{get:(o,k)=>pal[[...String(k)].reduce((a,c)=>a+c.charCodeAt(0),0)%pal.length]});
@@ -335,9 +335,11 @@ listEl.addEventListener("click",e=>{const b=e.target.closest("button[data-share]
 async function load(){
  listEl.innerHTML='<div class="none">جاري تحميل الأصناف...</div>';
  try{
-  const r=await fetch(SB+"/rest/v1/products?select=*&order=sort.asc,id.asc",{headers:{apikey:KEY,Authorization:"Bearer "+KEY}});
+  const r=await fetch(API+"/catalog");
   if(!r.ok)throw 0;
-  const d=await r.json();
+  const j=await r.json(),d=j.products||[];
+  const st=(j.settings||[]).find(s=>s.key=="delivery");
+  if(st&&st.value){const v=st.value;DEL={mode:v.mode=="area"?"area":"phone",default_fee:Number(v.default_fee)||0,areas:(v.areas&&typeof v.areas=="object")?v.areas:{}}}
   items=d.map(p=>[String(p.category),"",String(p.name),String(p.unit),Number(p.pieces)||1,Number(p.retail)||0,Number(p.carton)||0,okPhoto(p.photo||"")?p.photo:"",!!p.by_weight,hay(p.name+" "+(p.note||""),p.category),String(p.note||"").slice(0,120),p.id]);
   cats=["الكل",...new Set(items.map(i=>i[0]))];
   document.getElementById("n1").textContent=f(items.length);
@@ -383,7 +385,7 @@ const unitOf=(it,t)=>t=="w"?it[3]:(it[8]?"كجم":"قطعة");
 const priceOf=(it,t)=>t=="w"?it[6]:it[5];
 const stepOf=(it,t)=>t=="r"&&it[8]?0.5:1;
 function qText(it,t,q){if(t=="w")return f(q)+" شيكارة";if(it[8]){const g=Math.round(q*1000);return g<1000?f(g)+" جرام":f(Math.round(g/100)/10)+" كجم"}return f(q)+" قطعة"}
-fetch(SB+"/rest/v1/shop_settings?select=value&key=eq.delivery",{headers:{apikey:KEY,Authorization:"Bearer "+KEY}}).then(r=>r.ok?r.json():[]).then(d=>{if(d[0]&&d[0].value){const v=d[0].value;DEL={mode:v.mode=="area"?"area":"phone",default_fee:Number(v.default_fee)||0,areas:(v.areas&&typeof v.areas=="object")?v.areas:{}}}}).catch(()=>{});
+/* delivery settings arrive with the catalog response */
 const bar=document.createElement("button");bar.className="cartbar";bar.type="button";document.body.appendChild(bar);
 const sheet=document.createElement("div");sheet.className="sheet";document.body.appendChild(sheet);
 function cartTotals(){let sub=0,n=0;for(const [k,q] of cart){const [id,t]=k.split("|");const it=itemById(id);if(!it)continue;sub+=q*priceOf(it,t);n++}return{sub,n}}
