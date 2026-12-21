@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-l456M5D0rkWgtytGNWWIQaITftsBgfnZhGylWzyrN0M=' 'sha256-L5B4DbNWmCvahgPoNE9nch3bb/4RLSIqi5oAuwAzZGA='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://hywqqnpqnajyqxktzbog.supabase.co https://sultan-api.laila-dawry.workers.dev; connect-src https://hywqqnpqnajyqxktzbog.supabase.co https://sultan-api.laila-dawry.workers.dev; base-uri 'none'; form-action 'none'; manifest-src 'self'; worker-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-l456M5D0rkWgtytGNWWIQaITftsBgfnZhGylWzyrN0M=' 'sha256-P2NnHYlTQXICV3fqiostidFz+xk3rBSlLzqoQBiGI6Q='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://hywqqnpqnajyqxktzbog.supabase.co https://sultan-api.laila-dawry.workers.dev; connect-src https://hywqqnpqnajyqxktzbog.supabase.co https://sultan-api.laila-dawry.workers.dev; base-uri 'none'; form-action 'none'; manifest-src 'self'; worker-src 'self'">
 <script>if(top!==self){document.documentElement.style.display="none";try{top.location=self.location}catch(e){}}</script>
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -221,7 +221,7 @@ const match=(h,q)=>{const ws=h.split(/\s+/).map(w=>w.replace(/^ال(?=.{2})/,"")
 const SB="https://hywqqnpqnajyqxktzbog.supabase.co",KEY="sb_publishable_E7qOJC9qD6IDzKxYRcwtVA_too8_2nA";const API="https://sultan-api.laila-dawry.workers.dev";
 let items=[];
 const esc=s=>String(s).replace(/[&<>"'`]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;","`":"&#96;"}[c]));
-const okPhoto=u=>/^https:\/\/(hywqqnpqnajyqxktzbog\.supabase\.co\/storage\/v1\/object\/public|sultan-api\.laila-dawry\.workers\.dev)\/photos\/[\w.-]+$/.test(u)||/^data:image\/(png|jpeg|webp|svg\+xml);base64,[A-Za-z0-9+\/=]+$/.test(u);
+const okPhoto=u=>/^https:\/\/(hywqqnpqnajyqxktzbog\.supabase\.co\/storage\/v1\/object\/public|sultan-api\.laila-dawry\.workers\.dev)\/(?:img\/)?photos\/[\w.-]+$/.test(u)||/^data:image\/(png|jpeg|webp|svg\+xml);base64,[A-Za-z0-9+\/=]+$/.test(u);
 document.addEventListener("error",e=>{if(e.target&&e.target.tagName=="IMG")e.target.remove()},true);
 
 const pal=["#e3f1fb","#fdf0d9","#efe8fb","#e4f5e6","#fde6e6","#e9eefb"];const colors=new Proxy({},{get:(o,k)=>pal[[...String(k)].reduce((a,c)=>a+c.charCodeAt(0),0)%pal.length]});
